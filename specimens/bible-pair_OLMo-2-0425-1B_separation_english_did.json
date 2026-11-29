@@ -1,0 +1,142 @@
+{
+ "model": "allenai/OLMo-2-0425-1B",
+ "construction": "did",
+ "layers": [
+  5,
+  8
+ ],
+ "adverbs": [
+  "really",
+  "just",
+  "even"
+ ],
+ "n_pos": 204,
+ "n_neg": 400,
+ "readout": {
+  "L5": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 0.982,
+   "separated": {
+    "really": {
+     "retained": 0.978,
+     "detected": 0.991
+    },
+    "just": {
+     "retained": 0.956,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 1.021,
+     "detected": 0.991
+    },
+    "pooled": {
+     "retained": 0.985,
+     "detected": 0.991,
+     "ci": [
+      0.975,
+      0.996
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 1.0,
+     "detected": 0.982
+    },
+    "just": {
+     "retained": 0.939,
+     "detected": 0.964
+    },
+    "even": {
+     "retained": 1.0,
+     "detected": 0.982
+    },
+    "pooled": {
+     "retained": 0.98,
+     "detected": 0.976,
+     "ci": [
+      0.973,
+      0.987
+     ]
+    }
+   }
+  },
+  "L8": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 0.982,
+   "separated": {
+    "really": {
+     "retained": 0.998,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.866,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 0.992,
+     "detected": 0.991
+    },
+    "pooled": {
+     "retained": 0.952,
+     "detected": 0.994,
+     "ci": [
+      0.939,
+      0.965
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 1.005,
+     "detected": 0.991
+    },
+    "just": {
+     "retained": 0.945,
+     "detected": 0.973
+    },
+    "even": {
+     "retained": 0.972,
+     "detected": 0.991
+    },
+    "pooled": {
+     "retained": 0.974,
+     "detected": 0.985,
+     "ci": [
+      0.964,
+      0.984
+     ]
+    }
+   }
+  }
+ },
+ "top_marker_heads": [
+  [
+   1,
+   2
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   14
+  ],
+  [
+   0,
+   9
+  ]
+ ],
+ "attn_to_marker_top": {
+  "original": 4.171,
+  "separated": 3.039,
+  "control": 4.187
+ }
+}

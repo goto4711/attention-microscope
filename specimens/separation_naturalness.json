@@ -1,0 +1,11 @@
+{
+ "note": "Native-speaker check (CA, 28 Nov 2026) of 20 JNT test items with an adverb inserted between marker and verb (separation.py): 10 past, 10 progressive, adverbs jos/stil/aalwiez in rotation",
+ "n": 20,
+ "natural": 19,
+ "odd": 1,
+ "wrong": 0,
+ "by_adverb": {"jos": {"natural": 7, "odd": 0}, "stil": {"natural": 6, "odd": 0}, "aalwiez": {"natural": 6, "odd": 1}},
+ "by_feature": {"past": {"natural": 10, "odd": 0}, "progressive": {"natural": 9, "odd": 1}},
+ "comments": ["the odd item: 'aalwiez' with a gradual change ('getting old') reads strained, a matter of meaning rather than of the insertion position",
+              "one progressive test item was copula 'a' ('still fools'), a mislabel by the rules"]
+}

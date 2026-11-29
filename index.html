@@ -216,6 +216,20 @@ footer{color:var(--mute);font-size:13px;font-weight:300}
     </section>
   </div>
 
+  <div class="grid2" id="rsepwrap" hidden>
+    <section class="panel">
+      <h2><span class="dc-highlight">Marker and verb apart</span></h2>
+      <p class="note">An adverb goes between the marker and the verb (<i>im did jos go</i>, <i>he will just go</i>), or, as a control, just before the marker (<i>im jos did go</i>). Share of the feature signal left at the verb, layer 12 (100% = no effect; adverbs <i>just</i>, <i>still</i>, <i>always</i> and their Jamaican forms).</p>
+      <div class="scroll"><div id="rsep"></div></div>
+      <p class="note" id="rsepnote" style="margin-top:6px"></p>
+    </section>
+    <section class="panel">
+      <h2><span class="dc-highlight">How often the model saw it</span></h2>
+      <p class="note">Exact counts in the Pile, Pythia's training data (infini-gram), for fixed lists of common verbs and nouns, lower case. Lower bounds for each construction; the Creole patterns include some English (<i>im a do</i>).</p>
+      <div id="rpile"></div>
+    </section>
+  </div>
+
   <section class="panel" id="rckwrap" hidden style="margin-top:16px">
     <h2><span class="dc-highlight">During training</span></h2>
     <p class="note" id="rcknote"></p>
@@ -227,6 +241,13 @@ footer{color:var(--mute);font-size:13px;font-weight:300}
       <div><h3>Probe accuracy at layer 8</h3><div id="rck3"></div></div>
       <div><h3>What happens</h3><ul class="how" id="rckhow" style="margin-top:4px"></ul></div>
     </div>
+  </section>
+
+  <section class="panel" id="rmodwrap" hidden style="margin-top:16px">
+    <h2><span class="dc-highlight">Other models</span></h2>
+    <p class="note">The same tests in four Pythia models (trained on the Pile) and two OLMo-2 models (trained on OLMo-mix, about 15 times as large, with a different architecture). Each model is read at the layer that corresponds by depth to layer 12 of 24 in Pythia 410m.</p>
+    <div class="scroll"><div id="rmod"></div></div>
+    <p class="note" id="rmodnote" style="margin-top:6px"></p>
   </section>
 
   <section class="tip">
@@ -562,6 +583,45 @@ function renderMaps(){const mw=heat($('hmweb'),feat+'_web'),mj=heat($('hmjnt'),f
     metric=='prev'?`Attention from each word to the word just before it, whatever that word is (up to ${Math.round(Math.max(mw,mj)*100)}%).`:
     `Colour from 0 to the highest value in each grid (WEB ${(mw*100).toFixed(0)}%, JNT ${(mj*100).toFixed(0)}%).`}
 
+function renderSeparation(){const S=R.separation,Pl=R.pile;if(!S&&!Pl)return;$('rsepwrap').hidden=false;
+  const bar=(x,txt)=>x==null?'<td class="n">–</td>':`<td class="n"><span class="cb"><i style="width:${Math.max(0,Math.min(1.1,x))/1.1*100}%"></i><span>${txt}</span></span></td>`,pc=x=>Math.round(x*100)+'%';
+  if(S){$('rsep').innerHTML=`<table class="abt"><thead><tr><th></th><th>Apart</th><th>Control</th><th>Attention to marker</th><th>n</th></tr></thead><tbody>`+
+    S.map(r=>`<tr class="${r.key.startsWith('jnt')?'jnt':'web'}"><th>${esc(r.label)}<br><span class="note" style="font-size:11px"><i>${esc(r.example)}</i></span></th>${bar(r.separated,pc(r.separated)+(r.ci?`<br><span style="font-size:10px;color:var(--mute)">${pc(r.ci[0])}–${pc(r.ci[1])}</span>`:''))}${bar(r.control,pc(r.control))}<td class="n">${r.attn[0].toFixed(1)} → ${r.attn[1].toFixed(1)}</td><td class="n">${r.n}</td></tr>`).join('')+'</tbody></table>';
+    $('rsepnote').innerHTML=`Attention to marker: from the verb to its marker, summed over the 5 heads that attend to it most, before → after the adverb comes in between. English progressive is also marked on the verb (<i>-ing</i>); English future and past with <i>didn’t</i>, like the Jamaican markers, only on the word before. Grey ranges: 95% intervals from resampling items. A speaker judged 19 of 20 Jamaican test sentences natural.`}
+  if(Pl){const N={english_progressive:'English progressive (<i>was going</i>)',english_did_verb:'English <i>did</i> + verb',aae_habitual_be:'Habitual <i>be</i> (<i>he be doing</i>)',creole_progressive:'Creole progressive (<i>mi a tell</i>)',creole_past:'Creole past (<i>dem en kom</i>)',creole_plural:'Creole plural (<i>di man dem</i>)'};
+    const mx=Math.log10(Math.max(...Object.values(Pl).map(g=>g.total)));
+    $('rpile').innerHTML=`<table class="abt"><tbody>`+Object.entries(N).filter(([k])=>Pl[k]).map(([k,n])=>`<tr class="${k.startsWith('creole')?'jnt':'web'}"><th>${n}</th>${bar(Math.log10(Pl[k].total+1)/mx*1.1,Pl[k].total.toLocaleString('en'))}</tr>`).join('')+
+      `</tbody></table><p class="note" style="margin-top:6px">Bars on a log scale. Pythia saw the Pile about once in 143,000 steps: about a million English progressives by step 2,000, when head 4.5 starts to become a progressive head; a few hundred of these Creole patterns in all of training.</p>`}}
+function renderModels(){const M=R.models;if(!M||M.length<2)return;$('rmodwrap').hidden=false;
+  const pc=x=>x==null?'–':Math.round(x*100)+'%',nt=x=>x==null?'–':x.toFixed(2),sg=x=>x==null?'–':(x>=0?'+':'−')+Math.abs(x).toFixed(2),g=(o,...k)=>k.reduce((a,b)=>a==null?null:a[b],o);
+  const last=m=>m.checkpoints&&m.checkpoints[m.checkpoints.length-1];
+  const groups=[
+   ['Marker and verb apart: signal left (control)',[
+    ['jnt','Jamaican past (<i>im did jos go</i>)',m=>pc(g(m,'separation','jnt_past',0))+`<br><span style="font-size:11px;color:var(--mute)">(${pc(g(m,'separation','jnt_past',1))})</span>`],
+    ['jnt','Jamaican progressive (<i>im a jos go</i>)',m=>pc(g(m,'separation','jnt_progressive',0))+`<br><span style="font-size:11px;color:var(--mute)">(${pc(g(m,'separation','jnt_progressive',1))})</span>`],
+    ['web','English progressive (<i>he was just going</i>)',m=>pc(g(m,'separation','web_progressive',0))],
+    ['web','English future (<i>he will just go</i>)',m=>pc(g(m,'separation','web_future',0))],
+    ['web','English past (<i>he didn’t just go</i>)',m=>pc(g(m,'separation','web_did',0))]]],
+   ['Patching back 20 previous-word heads: share restored',[
+    ['jnt','Jamaican past',m=>pc(g(m,'patching','jnt_past','prev_word'))],
+    ['jnt','Jamaican progressive',m=>pc(g(m,'patching','jnt_progressive','prev_word'))],
+    ['web','English <i>did</i>',m=>pc(g(m,'patching','en_past','prev_word'))],
+    ['web','20 random heads (Jamaican past)',m=>pc(g(m,'patching','jnt_past','random'))]]],
+   ['Behaviour: <i>yesterday</i> over <i>tomorrow</i>, nats (left when apart)',[
+    ['jnt','Jamaican <i>did</i>',m=>nt(g(m,'behaviour','jnt_past',0))+`<br><span style="font-size:11px;color:var(--mute)">(${pc(g(m,'behaviour','jnt_past',1))})</span>`],
+    ['web','English <i>did</i>',m=>nt(g(m,'behaviour','en_past',0))+`<br><span style="font-size:11px;color:var(--mute)">(${pc(g(m,'behaviour','en_past',1))})</span>`],
+    ['web','Archaic <i>durst</i>',m=>nt(g(m,'behaviour','en_past_durst',0))+`<br><span style="font-size:11px;color:var(--mute)">(${pc(g(m,'behaviour','en_past_durst',1))})</span>`]]],
+   ['Article test: noun probability of the verb',[
+    ['jnt','after <i>a</i> minus after <i>wi</i>',m=>sg(g(m,'article','a_minus_wi',0))],
+    ['jnt','after <i>did</i> minus after <i>wi</i> (control)',m=>sg(g(m,'article','did_minus_wi',0))]]],
+   ['Across the collections: Spearman ρ with distance',[
+    ['web','plural',m=>sg(g(m,'spearman','plural'))],['web','past',m=>sg(g(m,'spearman','past'))],['web','progressive',m=>sg(g(m,'spearman','progressive'))]]],
+   ['End of training: Jamaican past left without previous-word heads (random heads)',[
+    ['jnt','final checkpoint',m=>last(m)?pc(last(m).jnt_past[0])+`<br><span style="font-size:11px;color:var(--mute)">(${pc(last(m).jnt_past[1])})</span>`:'–']]]];
+  $('rmod').innerHTML=`<table class="abt" style="font-size:12px"><thead><tr><th></th>${M.map(m=>`<th>${esc(m.label)}</th>`).join('')}</tr></thead><tbody>`+
+    groups.map(([cap,rows])=>`<tr><th colspan="${M.length+1}" style="padding-top:10px;color:var(--dc-purple);font-weight:500">${cap}</th></tr>`+
+      rows.map(([c,l,f])=>`<tr class="${c}"><th style="white-space:normal;min-width:105px">${l}</th>${M.map(m=>`<td class="n" style="text-align:right;white-space:nowrap">${f(m)}</td>`).join('')}</tr>`).join('')).join('')+'</tbody></table>';
+  $('rmodnote').innerHTML=`The pattern holds in all six models: the Jamaican markers lose more than the English ones when an adverb comes in between, they rely more on the heads that read the word before, and the Jamaican article <i>a</i> pushes the next word towards a noun, as the English article does. OLMo-2 normalises after attention, so its head attributions are approximate; patching is exact in both architectures. The 2.8b model has no checkpoint run.`}
 function renderCheckpoints(){const C=R.checkpoints;if(!C||!C.rows||C.rows.length<2)return;$('rckwrap').hidden=false;
   const rows=C.rows,xs=rows.map(r=>Math.log10(r.step+100)),x0=Math.min(...xs),x1=Math.max(...xs);
   const W=420,H=150,pl=30,pr=8,pt=8,pb=26,X=i=>pl+(xs[i]-x0)/(x1-x0)*(W-pl-pr),Y=(v,lo,hi)=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
@@ -643,7 +703,7 @@ function renderAblation(){const rl=R.readout_layer;
 function render(){if($('real').hidden)return;
   $('vWeb').setAttribute('aria-pressed',va=='web');$('vJnt').setAttribute('aria-pressed',va=='jnt');
   $('rverse').value=pi;$('rhead').value=hk;$('rfeat').value=feat;$('rmetric').value=metric;
-  drawSpec();renderGrid();renderLens();renderMaps();renderAblation();renderCollections();renderCheckpoints()}
+  drawSpec();renderGrid();renderLens();renderMaps();renderAblation();renderCollections();renderSeparation();renderCheckpoints();renderModels()}
 
 $('rverse').innerHTML=R.pairs.map((p,i)=>`<option value="${i}">${p.ref}</option>`).join('');
 $('rhead').innerHTML=R.heads.map(([l,h,w],i)=>`<option value="${i}">Head ${l}.${h} · ${esc(w)}</option>`).join('');

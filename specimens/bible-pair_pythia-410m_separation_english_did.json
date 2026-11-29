@@ -1,0 +1,142 @@
+{
+ "model": "EleutherAI/pythia-410m",
+ "construction": "did",
+ "layers": [
+  8,
+  12
+ ],
+ "adverbs": [
+  "really",
+  "just",
+  "even"
+ ],
+ "n_pos": 204,
+ "n_neg": 400,
+ "readout": {
+  "L8": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 1.0,
+   "separated": {
+    "really": {
+     "retained": 0.995,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.831,
+     "detected": 0.982
+    },
+    "even": {
+     "retained": 1.022,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 0.949,
+     "detected": 0.994,
+     "ci": [
+      0.942,
+      0.956
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 1.042,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.915,
+     "detected": 1.0
+    },
+    "even": {
+     "retained": 1.011,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 0.989,
+     "detected": 1.0,
+     "ci": [
+      0.982,
+      0.996
+     ]
+    }
+   }
+  },
+  "L12": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 1.0,
+   "separated": {
+    "really": {
+     "retained": 1.036,
+     "detected": 0.991
+    },
+    "just": {
+     "retained": 0.768,
+     "detected": 0.964
+    },
+    "even": {
+     "retained": 1.02,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 0.941,
+     "detected": 0.985,
+     "ci": [
+      0.931,
+      0.953
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 1.044,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.976,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 1.017,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 1.012,
+     "detected": 0.997,
+     "ci": [
+      1.003,
+      1.022
+     ]
+    }
+   }
+  }
+ },
+ "top_marker_heads": [
+  [
+   22,
+   5
+  ],
+  [
+   22,
+   1
+  ],
+  [
+   21,
+   2
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "attn_to_marker_top": {
+  "original": 4.34,
+  "separated": 2.057,
+  "control": 4.406
+ }
+}

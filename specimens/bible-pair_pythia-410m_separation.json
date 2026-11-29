@@ -70,7 +70,11 @@
        },
        "pooled": {
         "retained": 0.53,
-        "detected": 0.542
+        "detected": 0.542,
+        "ci": [
+         0.509,
+         0.548
+        ]
        }
       },
       "control": {
@@ -88,7 +92,11 @@
        },
        "pooled": {
         "retained": 0.997,
-        "detected": 0.968
+        "detected": 0.968,
+        "ci": [
+         0.989,
+         1.005
+        ]
        }
       }
      },
@@ -110,7 +118,11 @@
        },
        "pooled": {
         "retained": 0.607,
-        "detected": 0.677
+        "detected": 0.677,
+        "ci": [
+         0.589,
+         0.624
+        ]
        }
       },
       "control": {
@@ -128,7 +140,11 @@
        },
        "pooled": {
         "retained": 0.999,
-        "detected": 0.944
+        "detected": 0.944,
+        "ci": [
+         0.989,
+         1.008
+        ]
        }
       }
      }
@@ -152,7 +168,11 @@
        },
        "pooled": {
         "retained": 0.676,
-        "detected": 0.539
+        "detected": 0.539,
+        "ci": [
+         0.623,
+         0.718
+        ]
        }
       },
       "control": {
@@ -170,7 +190,11 @@
        },
        "pooled": {
         "retained": 1.0,
-        "detected": 0.644
+        "detected": 0.644,
+        "ci": [
+         0.982,
+         1.021
+        ]
        }
       }
      },
@@ -192,7 +216,11 @@
        },
        "pooled": {
         "retained": 0.654,
-        "detected": 0.547
+        "detected": 0.547,
+        "ci": [
+         0.591,
+         0.699
+        ]
        }
       },
       "control": {
@@ -210,7 +238,11 @@
        },
        "pooled": {
         "retained": 1.011,
-        "detected": 0.688
+        "detected": 0.688,
+        "ci": [
+         0.991,
+         1.031
+        ]
        }
       }
      }
@@ -220,7 +252,7 @@
   },
   "jnt_progressive": {
    "n": 400,
-   "n_neg": 296,
+   "n_neg": 297,
    "top_marker_heads": [
     [
      7,
@@ -251,164 +283,196 @@
    "readout": {
     "own": {
      "L8": {
-      "gap_original": 2.756,
-      "detected_original": 0.968,
+      "gap_original": 2.689,
+      "detected_original": 0.97,
       "separated": {
        "jos": {
-        "retained": 0.222,
-        "detected": 0.092
+        "retained": 0.22,
+        "detected": 0.09
        },
        "stil": {
-        "retained": 0.102,
-        "detected": 0.058
+        "retained": 0.092,
+        "detected": 0.048
        },
        "aalwiez": {
-        "retained": 0.226,
-        "detected": 0.138
+        "retained": 0.217,
+        "detected": 0.12
        },
        "pooled": {
-        "retained": 0.183,
-        "detected": 0.096
+        "retained": 0.176,
+        "detected": 0.086,
+        "ci": [
+         0.145,
+         0.207
+        ]
        }
       },
       "control": {
        "jos": {
-        "retained": 0.971,
-        "detected": 0.988
+        "retained": 0.963,
+        "detected": 0.983
        },
        "stil": {
-        "retained": 0.981,
-        "detected": 0.975
+        "retained": 0.979,
+        "detected": 0.978
        },
        "aalwiez": {
-        "retained": 0.934,
+        "retained": 0.933,
         "detected": 0.965
        },
        "pooled": {
-        "retained": 0.962,
-        "detected": 0.976
+        "retained": 0.958,
+        "detected": 0.975,
+        "ci": [
+         0.948,
+         0.97
+        ]
        }
       }
      },
      "L12": {
-      "gap_original": 1.888,
-      "detected_original": 0.965,
+      "gap_original": 1.85,
+      "detected_original": 0.963,
       "separated": {
        "jos": {
-        "retained": 0.239,
-        "detected": 0.188
+        "retained": 0.236,
+        "detected": 0.185
        },
        "stil": {
-        "retained": 0.192,
-        "detected": 0.107
+        "retained": 0.18,
+        "detected": 0.09
        },
        "aalwiez": {
-        "retained": 0.17,
-        "detected": 0.115
+        "retained": 0.159,
+        "detected": 0.1
        },
        "pooled": {
-        "retained": 0.201,
-        "detected": 0.137
+        "retained": 0.192,
+        "detected": 0.125,
+        "ci": [
+         0.158,
+         0.224
+        ]
        }
       },
       "control": {
        "jos": {
-        "retained": 0.922,
+        "retained": 0.92,
         "detected": 0.938
        },
        "stil": {
-        "retained": 0.918,
-        "detected": 0.935
+        "retained": 0.916,
+        "detected": 0.938
        },
        "aalwiez": {
-        "retained": 0.932,
-        "detected": 0.94
+        "retained": 0.931,
+        "detected": 0.938
        },
        "pooled": {
-        "retained": 0.924,
-        "detected": 0.938
+        "retained": 0.922,
+        "detected": 0.938,
+        "ci": [
+         0.909,
+         0.937
+        ]
        }
       }
      }
     },
     "web": {
      "L8": {
-      "gap_original": 0.068,
-      "detected_original": 0.517,
+      "gap_original": 0.069,
+      "detected_original": 0.52,
       "separated": {
        "jos": {
-        "retained": 1.803,
-        "detected": 0.568
+        "retained": 1.792,
+        "detected": 0.57
        },
        "stil": {
-        "retained": 2.058,
-        "detected": 0.598
+        "retained": 2.043,
+        "detected": 0.6
        },
        "aalwiez": {
-        "retained": 2.278,
+        "retained": 2.26,
         "detected": 0.623
        },
        "pooled": {
-        "retained": 2.046,
-        "detected": 0.596
+        "retained": 2.031,
+        "detected": 0.598,
+        "ci": [
+         -1.025,
+         9.11
+        ]
        }
       },
       "control": {
        "jos": {
-        "retained": 0.262,
-        "detected": 0.445
+        "retained": 0.272,
+        "detected": 0.448
        },
        "stil": {
-        "retained": 0.654,
+        "retained": 0.659,
         "detected": 0.475
        },
        "aalwiez": {
-        "retained": 0.138,
+        "retained": 0.15,
         "detected": 0.475
        },
        "pooled": {
-        "retained": 0.351,
-        "detected": 0.465
+        "retained": 0.36,
+        "detected": 0.466,
+        "ci": [
+         -3.075,
+         1.814
+        ]
        }
       }
      },
      "L12": {
-      "gap_original": 0.19,
+      "gap_original": 0.189,
       "detected_original": 0.618,
       "separated": {
        "jos": {
-        "retained": 0.43,
+        "retained": 0.426,
         "detected": 0.5
        },
        "stil": {
-        "retained": 0.698,
+        "retained": 0.696,
         "detected": 0.583
        },
        "aalwiez": {
-        "retained": 0.629,
+        "retained": 0.626,
         "detected": 0.535
        },
        "pooled": {
-        "retained": 0.586,
-        "detected": 0.539
+        "retained": 0.583,
+        "detected": 0.539,
+        "ci": [
+         0.29,
+         0.727
+        ]
        }
       },
       "control": {
        "jos": {
-        "retained": 0.68,
-        "detected": 0.57
+        "retained": 0.678,
+        "detected": 0.568
        },
        "stil": {
-        "retained": 1.016,
+        "retained": 1.017,
         "detected": 0.623
        },
        "aalwiez": {
-        "retained": 1.012,
+        "retained": 1.013,
         "detected": 0.61
        },
        "pooled": {
-        "retained": 0.903,
-        "detected": 0.601
+        "retained": 0.902,
+        "detected": 0.6,
+        "ci": [
+         0.812,
+         0.99
+        ]
        }
       }
      }
@@ -466,7 +530,11 @@
        },
        "pooled": {
         "retained": 0.944,
-        "detected": 0.995
+        "detected": 0.995,
+        "ci": [
+         0.941,
+         0.948
+        ]
        }
       },
       "control": {
@@ -484,7 +552,11 @@
        },
        "pooled": {
         "retained": 0.969,
-        "detected": 0.995
+        "detected": 0.995,
+        "ci": [
+         0.966,
+         0.973
+        ]
        }
       }
      },
@@ -506,7 +578,11 @@
        },
        "pooled": {
         "retained": 0.977,
-        "detected": 0.999
+        "detected": 0.999,
+        "ci": [
+         0.972,
+         0.982
+        ]
        }
       },
       "control": {
@@ -524,7 +600,11 @@
        },
        "pooled": {
         "retained": 1.002,
-        "detected": 0.998
+        "detected": 0.998,
+        "ci": [
+         0.997,
+         1.007
+        ]
        }
       }
      }

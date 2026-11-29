@@ -1,0 +1,142 @@
+{
+ "model": "EleutherAI/pythia-1.4b",
+ "construction": "future",
+ "layers": [
+  8,
+  12
+ ],
+ "adverbs": [
+  "just",
+  "still",
+  "always"
+ ],
+ "n_pos": 400,
+ "n_neg": 400,
+ "readout": {
+  "L8": {
+   "n_pos_test": 195,
+   "n_neg_test": 202,
+   "detected_original": 0.995,
+   "separated": {
+    "just": {
+     "retained": 0.812,
+     "detected": 0.959
+    },
+    "still": {
+     "retained": 0.837,
+     "detected": 0.969
+    },
+    "always": {
+     "retained": 0.785,
+     "detected": 0.974
+    },
+    "pooled": {
+     "retained": 0.811,
+     "detected": 0.968,
+     "ci": [
+      0.804,
+      0.819
+     ]
+    }
+   },
+   "control": {
+    "just": {
+     "retained": 0.903,
+     "detected": 0.985
+    },
+    "still": {
+     "retained": 0.898,
+     "detected": 0.979
+    },
+    "always": {
+     "retained": 0.803,
+     "detected": 0.969
+    },
+    "pooled": {
+     "retained": 0.868,
+     "detected": 0.978,
+     "ci": [
+      0.86,
+      0.876
+     ]
+    }
+   }
+  },
+  "L12": {
+   "n_pos_test": 195,
+   "n_neg_test": 202,
+   "detected_original": 0.985,
+   "separated": {
+    "just": {
+     "retained": 0.735,
+     "detected": 0.923
+    },
+    "still": {
+     "retained": 0.787,
+     "detected": 0.944
+    },
+    "always": {
+     "retained": 0.771,
+     "detected": 0.944
+    },
+    "pooled": {
+     "retained": 0.764,
+     "detected": 0.937,
+     "ci": [
+      0.755,
+      0.774
+     ]
+    }
+   },
+   "control": {
+    "just": {
+     "retained": 0.849,
+     "detected": 0.974
+    },
+    "still": {
+     "retained": 0.857,
+     "detected": 0.964
+    },
+    "always": {
+     "retained": 0.801,
+     "detected": 0.944
+    },
+    "pooled": {
+     "retained": 0.836,
+     "detected": 0.961,
+     "ci": [
+      0.824,
+      0.847
+     ]
+    }
+   }
+  }
+ },
+ "top_marker_heads": [
+  [
+   22,
+   15
+  ],
+  [
+   1,
+   11
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   4,
+   15
+  ]
+ ],
+ "attn_to_marker_top": {
+  "original": 3.442,
+  "separated": 1.363,
+  "control": 3.417
+ }
+}
