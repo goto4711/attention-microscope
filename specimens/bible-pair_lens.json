@@ -1,0 +1,684 @@
+{
+ "note": "visibility = norm of the lens applied to the probe direction after the input LayerNorm, as a ratio to random unit directions; mean over heads below the readout layer",
+ "strong": 1.5,
+ "models": [
+  {
+   "model": "pythia-410m",
+   "readout_layer": 12,
+   "n_heads_tested": 192,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.079,
+       "K": 1.014,
+       "V": 1.126
+      },
+      "strong_V": 31
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.1,
+       "K": 1.096,
+       "V": 1.036
+      },
+      "strong_V": 0
+     },
+     "kept": {
+      "Q": 0.58,
+      "K": 1.18,
+      "V": 0.18
+     },
+     "jnt_below_web_V": 0.44
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.275,
+       "K": 1.117,
+       "V": 1.127
+      },
+      "strong_V": 21
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.206,
+       "K": 1.132,
+       "V": 1.034
+      },
+      "strong_V": 4
+     },
+     "kept": {
+      "Q": 0.62,
+      "K": 0.97,
+      "V": 0.22
+     },
+     "jnt_below_web_V": 0.54
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.114,
+       "K": 1.01,
+       "V": 1.096
+      },
+      "strong_V": 22
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.246,
+       "K": 1.177,
+       "V": 1.08
+      },
+      "strong_V": 13
+     },
+     "kept": {
+      "Q": 1.49,
+      "K": 4.65,
+      "V": 0.73
+     },
+     "jnt_below_web_V": 0.45
+    }
+   },
+   "label": "Pythia 410m"
+  },
+  {
+   "model": "pythia-1.4b",
+   "readout_layer": 12,
+   "n_heads_tested": 192,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.197,
+       "K": 1.163,
+       "V": 1.241
+      },
+      "strong_V": 41
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.125,
+       "K": 1.092,
+       "V": 1.085
+      },
+      "strong_V": 2
+     },
+     "kept": {
+      "Q": 0.42,
+      "K": 0.41,
+      "V": 0.25
+     },
+     "jnt_below_web_V": 0.49
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.428,
+       "K": 1.269,
+       "V": 1.242
+      },
+      "strong_V": 36
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.187,
+       "K": 1.157,
+       "V": 1.053
+      },
+      "strong_V": 5
+     },
+     "kept": {
+      "Q": 0.35,
+      "K": 0.55,
+      "V": 0.2
+     },
+     "jnt_below_web_V": 0.67
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.215,
+       "K": 1.113,
+       "V": 1.221
+      },
+      "strong_V": 33
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.272,
+       "K": 1.19,
+       "V": 1.117
+      },
+      "strong_V": 15
+     },
+     "kept": {
+      "Q": 1.08,
+      "K": 1.53,
+      "V": 0.46
+     },
+     "jnt_below_web_V": 0.53
+    }
+   },
+   "label": "Pythia 1.4b"
+  },
+  {
+   "model": "pythia-2.8b",
+   "readout_layer": 16,
+   "n_heads_tested": 512,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.209,
+       "K": 1.218,
+       "V": 1.296
+      },
+      "strong_V": 123
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.129,
+       "K": 1.126,
+       "V": 1.096
+      },
+      "strong_V": 13
+     },
+     "kept": {
+      "Q": 0.39,
+      "K": 0.43,
+      "V": 0.22
+     },
+     "jnt_below_web_V": 0.55
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.409,
+       "K": 1.304,
+       "V": 1.247
+      },
+      "strong_V": 91
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.184,
+       "K": 1.191,
+       "V": 1.077
+      },
+      "strong_V": 15
+     },
+     "kept": {
+      "Q": 0.35,
+      "K": 0.58,
+      "V": 0.24
+     },
+     "jnt_below_web_V": 0.64
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.192,
+       "K": 1.171,
+       "V": 1.233
+      },
+      "strong_V": 83
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.297,
+       "K": 1.254,
+       "V": 1.136
+      },
+      "strong_V": 42
+     },
+     "kept": {
+      "Q": 1.24,
+      "K": 1.45,
+      "V": 0.51
+     },
+     "jnt_below_web_V": 0.55
+    }
+   },
+   "label": "Pythia 2.8b"
+  },
+  {
+   "model": "pythia-6.9b",
+   "readout_layer": 16,
+   "n_heads_tested": 512,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.402,
+       "K": 1.385,
+       "V": 1.413
+      },
+      "strong_V": 157
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.172,
+       "K": 1.174,
+       "V": 1.12
+      },
+      "strong_V": 5
+     },
+     "kept": {
+      "Q": 0.31,
+      "K": 0.36,
+      "V": 0.21
+     },
+     "jnt_below_web_V": 0.7
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.58,
+       "K": 1.45,
+       "V": 1.332
+      },
+      "strong_V": 111
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.224,
+       "K": 1.198,
+       "V": 1.069
+      },
+      "strong_V": 10
+     },
+     "kept": {
+      "Q": 0.3,
+      "K": 0.38,
+      "V": 0.16
+     },
+     "jnt_below_web_V": 0.73
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.307,
+       "K": 1.282,
+       "V": 1.313
+      },
+      "strong_V": 104
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.312,
+       "K": 1.272,
+       "V": 1.14
+      },
+      "strong_V": 30
+     },
+     "kept": {
+      "Q": 0.88,
+      "K": 0.92,
+      "V": 0.38
+     },
+     "jnt_below_web_V": 0.67
+    }
+   },
+   "label": "Pythia 6.9b"
+  },
+  {
+   "model": "OLMo-2-0425-1B",
+   "readout_layer": 8,
+   "n_heads_tested": 128,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.08,
+       "K": 1.206,
+       "V": 1.207
+      },
+      "strong_V": 25
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.128,
+       "K": 1.062,
+       "V": 1.022
+      },
+      "strong_V": 0
+     },
+     "kept": {
+      "Q": 0.85,
+      "K": 0.18,
+      "V": 0.08
+     },
+     "jnt_below_web_V": 0.52
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.323,
+       "K": 1.195,
+       "V": 1.201
+      },
+      "strong_V": 22
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.217,
+       "K": 1.1,
+       "V": 1.052
+      },
+      "strong_V": 3
+     },
+     "kept": {
+      "Q": 0.57,
+      "K": 0.41,
+      "V": 0.22
+     },
+     "jnt_below_web_V": 0.57
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.209,
+       "K": 1.08,
+       "V": 1.179
+      },
+      "strong_V": 19
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.371,
+       "K": 1.219,
+       "V": 1.114
+      },
+      "strong_V": 14
+     },
+     "kept": {
+      "Q": 1.63,
+      "K": 2.16,
+      "V": 0.64
+     },
+     "jnt_below_web_V": 0.52
+    }
+   },
+   "label": "OLMo-2 1B"
+  },
+  {
+   "model": "OLMo-2-1124-7B",
+   "readout_layer": 16,
+   "n_heads_tested": 512,
+   "features": {
+    "plural": {
+     "web": {
+      "mean": {
+       "Q": 1.064,
+       "K": 1.17,
+       "V": 1.21
+      },
+      "strong_V": 94
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.104,
+       "K": 1.074,
+       "V": 1.085
+      },
+      "strong_V": 20
+     },
+     "kept": {
+      "Q": 0.87,
+      "K": 0.34,
+      "V": 0.25
+     },
+     "jnt_below_web_V": 0.44
+    },
+    "past": {
+     "web": {
+      "mean": {
+       "Q": 1.155,
+       "K": 1.142,
+       "V": 1.228
+      },
+      "strong_V": 87
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.173,
+       "K": 1.076,
+       "V": 1.063
+      },
+      "strong_V": 9
+     },
+     "kept": {
+      "Q": 0.85,
+      "K": 0.48,
+      "V": 0.21
+     },
+     "jnt_below_web_V": 0.58
+    },
+    "progressive": {
+     "web": {
+      "mean": {
+       "Q": 1.284,
+       "K": 1.286,
+       "V": 1.238
+      },
+      "strong_V": 85
+     },
+     "jnt": {
+      "mean": {
+       "Q": 1.221,
+       "K": 1.084,
+       "V": 1.102
+      },
+      "strong_V": 30
+     },
+     "kept": {
+      "Q": 0.67,
+      "K": 0.28,
+      "V": 0.38
+     },
+     "jnt_below_web_V": 0.62
+    }
+   },
+   "label": "OLMo-2 7B"
+  }
+ ],
+ "noise": {
+  "model": "pythia-410m",
+  "readout_layer": 12,
+  "draws": 10,
+  "features": {
+   "plural": [
+    {
+     "variety": "web",
+     "kind": "full",
+     "n_pos": 891,
+     "n_neg": 2117,
+     "acc": 0.99,
+     "Q": 1.079,
+     "K": 1.014,
+     "V": 1.126
+    },
+    {
+     "variety": "jnt",
+     "kind": "full",
+     "n_pos": 584,
+     "n_neg": 355,
+     "acc": 0.99,
+     "Q": 1.1,
+     "K": 1.096,
+     "V": 1.036
+    },
+    {
+     "variety": "web",
+     "kind": "subsample",
+     "n_pos": 584,
+     "n_neg": 355,
+     "acc": 0.992,
+     "Q": 1.084,
+     "K": 1.024,
+     "V": 1.139,
+     "V_sd": 0.008
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.1,
+     "acc": 0.8,
+     "Q": 1.033,
+     "K": 0.982,
+     "V": 1.002
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.2,
+     "acc": 0.68,
+     "Q": 1.04,
+     "K": 1.009,
+     "V": 0.999
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.3,
+     "acc": 0.59,
+     "Q": 1.002,
+     "K": 0.989,
+     "V": 0.996
+    }
+   ],
+   "past": [
+    {
+     "variety": "web",
+     "kind": "full",
+     "n_pos": 999,
+     "n_neg": 846,
+     "acc": 1.0,
+     "Q": 1.275,
+     "K": 1.117,
+     "V": 1.127
+    },
+    {
+     "variety": "jnt",
+     "kind": "full",
+     "n_pos": 365,
+     "n_neg": 764,
+     "acc": 0.9,
+     "Q": 1.206,
+     "K": 1.132,
+     "V": 1.034
+    },
+    {
+     "variety": "web",
+     "kind": "subsample",
+     "n_pos": 365,
+     "n_neg": 764,
+     "acc": 0.994,
+     "Q": 1.289,
+     "K": 1.125,
+     "V": 1.139,
+     "V_sd": 0.005
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.1,
+     "acc": 0.82,
+     "Q": 1.018,
+     "K": 0.987,
+     "V": 1.03
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.2,
+     "acc": 0.69,
+     "Q": 1.024,
+     "K": 1.001,
+     "V": 1.01
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.3,
+     "acc": 0.56,
+     "Q": 0.97,
+     "K": 0.97,
+     "V": 1.002
+    }
+   ],
+   "progressive": [
+    {
+     "variety": "web",
+     "kind": "full",
+     "n_pos": 48,
+     "n_neg": 1505,
+     "acc": 1.0,
+     "Q": 1.115,
+     "K": 1.011,
+     "V": 1.097
+    },
+    {
+     "variety": "jnt",
+     "kind": "full",
+     "n_pos": 196,
+     "n_neg": 920,
+     "acc": 0.91,
+     "Q": 1.241,
+     "K": 1.17,
+     "V": 1.085
+    },
+    {
+     "variety": "web",
+     "kind": "subsample",
+     "n_pos": 48,
+     "n_neg": 920,
+     "acc": 0.991,
+     "Q": 1.121,
+     "K": 1.018,
+     "V": 1.102,
+     "V_sd": 0.002
+    },
+    {
+     "variety": "jnt",
+     "kind": "subsample",
+     "n_pos": 48,
+     "n_neg": 920,
+     "acc": 0.78,
+     "Q": 1.225,
+     "K": 1.165,
+     "V": 1.078,
+     "V_sd": 0.009
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.1,
+     "acc": 0.6,
+     "Q": 0.995,
+     "K": 0.98,
+     "V": 0.997
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.2,
+     "acc": 0.54,
+     "Q": 1.0,
+     "K": 0.985,
+     "V": 0.994
+    },
+    {
+     "variety": "web",
+     "kind": "flip",
+     "share": 0.3,
+     "acc": 0.5,
+     "Q": 0.979,
+     "K": 0.974,
+     "V": 0.995
+    }
+   ]
+  }
+ }
+}

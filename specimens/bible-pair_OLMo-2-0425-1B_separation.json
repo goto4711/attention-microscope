@@ -1,0 +1,616 @@
+{
+ "model": "allenai/OLMo-2-0425-1B",
+ "layers": [
+  5,
+  8
+ ],
+ "adverbs": [
+  [
+   "jos",
+   "just"
+  ],
+  [
+   "stil",
+   "still"
+  ],
+  [
+   "aalwiez",
+   "always"
+  ]
+ ],
+ "top_heads": 5,
+ "sets": {
+  "jnt_past": {
+   "n": 400,
+   "n_neg": 227,
+   "top_marker_heads": [
+    [
+     6,
+     10
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "attn_to_marker_top": {
+    "original": 2.602,
+    "separated": 0.493,
+    "control": 2.689
+   },
+   "readout": {
+    "own": {
+     "L5": {
+      "gap_original": 0.634,
+      "detected_original": 0.925,
+      "separated": {
+       "jos": {
+        "retained": 0.645,
+        "detected": 0.733
+       },
+       "stil": {
+        "retained": 0.668,
+        "detected": 0.757
+       },
+       "aalwiez": {
+        "retained": 0.826,
+        "detected": 0.88
+       },
+       "pooled": {
+        "retained": 0.713,
+        "detected": 0.79,
+        "ci": [
+         0.698,
+         0.728
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.941,
+        "detected": 0.92
+       },
+       "stil": {
+        "retained": 0.946,
+        "detected": 0.92
+       },
+       "aalwiez": {
+        "retained": 1.094,
+        "detected": 0.958
+       },
+       "pooled": {
+        "retained": 0.994,
+        "detected": 0.932,
+        "ci": [
+         0.985,
+         1.003
+        ]
+       }
+      }
+     },
+     "L8": {
+      "gap_original": 0.973,
+      "detected_original": 0.97,
+      "separated": {
+       "jos": {
+        "retained": 0.632,
+        "detected": 0.743
+       },
+       "stil": {
+        "retained": 0.726,
+        "detected": 0.833
+       },
+       "aalwiez": {
+        "retained": 0.529,
+        "detected": 0.565
+       },
+       "pooled": {
+        "retained": 0.629,
+        "detected": 0.713,
+        "ci": [
+         0.613,
+         0.643
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 1.031,
+        "detected": 0.975
+       },
+       "stil": {
+        "retained": 0.973,
+        "detected": 0.97
+       },
+       "aalwiez": {
+        "retained": 1.058,
+        "detected": 0.98
+       },
+       "pooled": {
+        "retained": 1.021,
+        "detected": 0.975,
+        "ci": [
+         1.013,
+         1.029
+        ]
+       }
+      }
+     }
+    },
+    "web": {
+     "L5": {
+      "gap_original": 0.075,
+      "detected_original": 0.557,
+      "separated": {
+       "jos": {
+        "retained": 0.814,
+        "detected": 0.532
+       },
+       "stil": {
+        "retained": 0.77,
+        "detected": 0.515
+       },
+       "aalwiez": {
+        "retained": 0.861,
+        "detected": 0.53
+       },
+       "pooled": {
+        "retained": 0.815,
+        "detected": 0.526,
+        "ci": [
+         0.596,
+         0.906
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 1.005,
+        "detected": 0.552
+       },
+       "stil": {
+        "retained": 0.968,
+        "detected": 0.565
+       },
+       "aalwiez": {
+        "retained": 1.024,
+        "detected": 0.573
+       },
+       "pooled": {
+        "retained": 0.999,
+        "detected": 0.563,
+        "ci": [
+         0.957,
+         1.046
+        ]
+       }
+      }
+     },
+     "L8": {
+      "gap_original": 0.323,
+      "detected_original": 0.72,
+      "separated": {
+       "jos": {
+        "retained": 0.621,
+        "detected": 0.525
+       },
+       "stil": {
+        "retained": 0.872,
+        "detected": 0.652
+       },
+       "aalwiez": {
+        "retained": 0.508,
+        "detected": 0.495
+       },
+       "pooled": {
+        "retained": 0.667,
+        "detected": 0.557,
+        "ci": [
+         0.612,
+         0.714
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.902,
+        "detected": 0.68
+       },
+       "stil": {
+        "retained": 0.874,
+        "detected": 0.67
+       },
+       "aalwiez": {
+        "retained": 0.965,
+        "detected": 0.705
+       },
+       "pooled": {
+        "retained": 0.914,
+        "detected": 0.685,
+        "ci": [
+         0.887,
+         0.936
+        ]
+       }
+      }
+     }
+    }
+   },
+   "attn_to_adverb_top": 2.066
+  },
+  "jnt_progressive": {
+   "n": 400,
+   "n_neg": 297,
+   "top_marker_heads": [
+    [
+     6,
+     10
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     10,
+     13
+    ]
+   ],
+   "attn_to_marker_top": {
+    "original": 2.836,
+    "separated": 0.605,
+    "control": 2.882
+   },
+   "readout": {
+    "own": {
+     "L5": {
+      "gap_original": 0.841,
+      "detected_original": 0.94,
+      "separated": {
+       "jos": {
+        "retained": 0.38,
+        "detected": 0.31
+       },
+       "stil": {
+        "retained": 0.234,
+        "detected": 0.107
+       },
+       "aalwiez": {
+        "retained": 0.292,
+        "detected": 0.145
+       },
+       "pooled": {
+        "retained": 0.302,
+        "detected": 0.188,
+        "ci": [
+         0.272,
+         0.329
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.918,
+        "detected": 0.92
+       },
+       "stil": {
+        "retained": 0.917,
+        "detected": 0.927
+       },
+       "aalwiez": {
+        "retained": 0.988,
+        "detected": 0.948
+       },
+       "pooled": {
+        "retained": 0.941,
+        "detected": 0.932,
+        "ci": [
+         0.932,
+         0.949
+        ]
+       }
+      }
+     },
+     "L8": {
+      "gap_original": 0.963,
+      "detected_original": 0.948,
+      "separated": {
+       "jos": {
+        "retained": 0.271,
+        "detected": 0.195
+       },
+       "stil": {
+        "retained": 0.194,
+        "detected": 0.122
+       },
+       "aalwiez": {
+        "retained": 0.186,
+        "detected": 0.045
+       },
+       "pooled": {
+        "retained": 0.217,
+        "detected": 0.121,
+        "ci": [
+         0.187,
+         0.245
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.895,
+        "detected": 0.912
+       },
+       "stil": {
+        "retained": 0.94,
+        "detected": 0.94
+       },
+       "aalwiez": {
+        "retained": 1.095,
+        "detected": 0.973
+       },
+       "pooled": {
+        "retained": 0.977,
+        "detected": 0.942,
+        "ci": [
+         0.966,
+         0.988
+        ]
+       }
+      }
+     }
+    },
+    "web": {
+     "L5": {
+      "gap_original": 0.071,
+      "detected_original": 0.615,
+      "separated": {
+       "jos": {
+        "retained": 0.451,
+        "detected": 0.557
+       },
+       "stil": {
+        "retained": 0.74,
+        "detected": 0.6
+       },
+       "aalwiez": {
+        "retained": 0.465,
+        "detected": 0.555
+       },
+       "pooled": {
+        "retained": 0.552,
+        "detected": 0.571,
+        "ci": [
+         0.269,
+         0.694
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.42,
+        "detected": 0.545
+       },
+       "stil": {
+        "retained": 0.848,
+        "detected": 0.6
+       },
+       "aalwiez": {
+        "retained": 0.508,
+        "detected": 0.56
+       },
+       "pooled": {
+        "retained": 0.592,
+        "detected": 0.568,
+        "ci": [
+         0.345,
+         0.705
+        ]
+       }
+      }
+     },
+     "L8": {
+      "gap_original": 0.129,
+      "detected_original": 0.615,
+      "separated": {
+       "jos": {
+        "retained": -0.136,
+        "detected": 0.312
+       },
+       "stil": {
+        "retained": 0.536,
+        "detected": 0.458
+       },
+       "aalwiez": {
+        "retained": 0.693,
+        "detected": 0.557
+       },
+       "pooled": {
+        "retained": 0.364,
+        "detected": 0.443,
+        "ci": [
+         0.172,
+         0.487
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.389,
+        "detected": 0.455
+       },
+       "stil": {
+        "retained": 0.951,
+        "detected": 0.58
+       },
+       "aalwiez": {
+        "retained": 0.833,
+        "detected": 0.59
+       },
+       "pooled": {
+        "retained": 0.724,
+        "detected": 0.542,
+        "ci": [
+         0.63,
+         0.791
+        ]
+       }
+      }
+     }
+    }
+   },
+   "attn_to_adverb_top": 2.175
+  },
+  "web_progressive": {
+   "n": 364,
+   "n_neg": 651,
+   "top_marker_heads": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "attn_to_marker_top": {
+    "original": 3.113,
+    "separated": 1.656,
+    "control": 3.117
+   },
+   "readout": {
+    "own": {
+     "L5": {
+      "gap_original": 2.374,
+      "detected_original": 0.992,
+      "separated": {
+       "jos": {
+        "retained": 0.996,
+        "detected": 0.992
+       },
+       "stil": {
+        "retained": 0.93,
+        "detected": 0.995
+       },
+       "aalwiez": {
+        "retained": 0.869,
+        "detected": 0.992
+       },
+       "pooled": {
+        "retained": 0.932,
+        "detected": 0.993,
+        "ci": [
+         0.927,
+         0.937
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.977,
+        "detected": 0.992
+       },
+       "stil": {
+        "retained": 0.957,
+        "detected": 0.992
+       },
+       "aalwiez": {
+        "retained": 0.893,
+        "detected": 0.992
+       },
+       "pooled": {
+        "retained": 0.942,
+        "detected": 0.992,
+        "ci": [
+         0.938,
+         0.946
+        ]
+       }
+      }
+     },
+     "L8": {
+      "gap_original": 2.532,
+      "detected_original": 0.997,
+      "separated": {
+       "jos": {
+        "retained": 0.977,
+        "detected": 0.992
+       },
+       "stil": {
+        "retained": 0.967,
+        "detected": 0.997
+       },
+       "aalwiez": {
+        "retained": 0.834,
+        "detected": 0.995
+       },
+       "pooled": {
+        "retained": 0.926,
+        "detected": 0.995,
+        "ci": [
+         0.92,
+         0.932
+        ]
+       }
+      },
+      "control": {
+       "jos": {
+        "retained": 0.998,
+        "detected": 0.995
+       },
+       "stil": {
+        "retained": 0.997,
+        "detected": 1.0
+       },
+       "aalwiez": {
+        "retained": 0.917,
+        "detected": 0.997
+       },
+       "pooled": {
+        "retained": 0.971,
+        "detected": 0.997,
+        "ci": [
+         0.965,
+         0.976
+        ]
+       }
+      }
+     }
+    }
+   },
+   "attn_to_adverb_top": 1.689
+  }
+ }
+}

@@ -1,0 +1,505 @@
+{
+ "index": "v4_olmo-mix-1124_llama",
+ "note": "exact n-gram counts, lower case only; lower bounds for each construction (fixed verb list)",
+ "total_steps": 143000,
+ "groups": {
+  "english_progressive": {
+   "total": 1834821659,
+   "n_patterns": 75,
+   "top": [
+    [
+     "is going",
+     269526324
+    ],
+    [
+     "are going",
+     187940660
+    ],
+    [
+     "was going",
+     157785239
+    ],
+    [
+     "are doing",
+     86700558
+    ],
+    [
+     "are looking",
+     70907003
+    ],
+    [
+     "is doing",
+     58834507
+    ],
+    [
+     "was doing",
+     47539774
+    ],
+    [
+     "were going",
+     46807683
+    ],
+    [
+     "is coming",
+     42827950
+    ],
+    [
+     "are working",
+     39655913
+    ]
+   ]
+  },
+  "english_did_verb": {
+   "total": 44670297,
+   "n_patterns": 15,
+   "top": [
+    [
+     "did make",
+     6335211
+    ],
+    [
+     "did say",
+     5879603
+    ],
+    [
+     "did see",
+     4416104
+    ],
+    [
+     "did take",
+     3964519
+    ],
+    [
+     "did go",
+     3957113
+    ],
+    [
+     "did come",
+     3687618
+    ],
+    [
+     "did do",
+     3566846
+    ],
+    [
+     "did want",
+     2575374
+    ],
+    [
+     "did give",
+     2324089
+    ],
+    [
+     "did work",
+     2313805
+    ]
+   ]
+  },
+  "creole_progressive": {
+   "total": 29934,
+   "n_patterns": 76,
+   "top": [
+    [
+     "dem a go",
+     3595
+    ],
+    [
+     "mi a go",
+     3366
+    ],
+    [
+     "im a du",
+     2511
+    ],
+    [
+     "dem a do",
+     1595
+    ],
+    [
+     "mi a tell",
+     1415
+    ],
+    [
+     "dem a come",
+     1195
+    ],
+    [
+     "im a se",
+     1186
+    ],
+    [
+     "im a go",
+     1163
+    ],
+    [
+     "mi a se",
+     1141
+    ],
+    [
+     "dem a run",
+     1054
+    ]
+   ]
+  },
+  "creole_past": {
+   "total": 1313,
+   "n_patterns": 152,
+   "top": [
+    [
+     "mi did se",
+     161
+    ],
+    [
+     "mi did go",
+     126
+    ],
+    [
+     "mi did tell",
+     82
+    ],
+    [
+     "mi did run",
+     66
+    ],
+    [
+     "im did go",
+     60
+    ],
+    [
+     "im did se",
+     59
+    ],
+    [
+     "dem did se",
+     56
+    ],
+    [
+     "dem did look",
+     51
+    ],
+    [
+     "mi en se",
+     47
+    ],
+    [
+     "mi did tek",
+     45
+    ]
+   ]
+  },
+  "creole_plural": {
+   "total": 5228,
+   "n_patterns": 8,
+   "top": [
+    [
+     "di man dem",
+     3302
+    ],
+    [
+     "di gyal dem",
+     865
+    ],
+    [
+     "di pikni dem",
+     549
+    ],
+    [
+     "di ting dem",
+     305
+    ],
+    [
+     "di uman dem",
+     152
+    ],
+    [
+     "di bwai dem",
+     55
+    ],
+    [
+     "di smaddi dem",
+     0
+    ],
+    [
+     "di pipl dem",
+     0
+    ]
+   ]
+  },
+  "aae_habitual_be": {
+   "total": 730920,
+   "n_patterns": 30,
+   "top": [
+    [
+     "they be doing",
+     181400
+    ],
+    [
+     "he be doing",
+     89485
+    ],
+    [
+     "they be looking",
+     64754
+    ],
+    [
+     "she be doing",
+     41139
+    ],
+    [
+     "they be going",
+     32100
+    ],
+    [
+     "they be making",
+     29018
+    ],
+    [
+     "they be working",
+     24655
+    ],
+    [
+     "they be saying",
+     23454
+    ],
+    [
+     "he be going",
+     22792
+    ],
+    [
+     "they be taking",
+     22736
+    ]
+   ]
+  },
+  "archaic_didst": {
+   "total": 107198,
+   "n_patterns": 10,
+   "top": [
+    [
+     "didst make",
+     27103
+    ],
+    [
+     "didst give",
+     16552
+    ],
+    [
+     "didst say",
+     13703
+    ],
+    [
+     "didst take",
+     12125
+    ],
+    [
+     "didst see",
+     11694
+    ],
+    [
+     "didst come",
+     10321
+    ],
+    [
+     "didst go",
+     6117
+    ],
+    [
+     "didst know",
+     5470
+    ],
+    [
+     "didst tell",
+     2321
+    ],
+    [
+     "didst do",
+     1792
+    ]
+   ]
+  },
+  "archaic_dost": {
+   "total": 67872,
+   "n_patterns": 10,
+   "top": [
+    [
+     "dost know",
+     17634
+    ],
+    [
+     "dost make",
+     11626
+    ],
+    [
+     "dost see",
+     11370
+    ],
+    [
+     "dost give",
+     8915
+    ],
+    [
+     "dost say",
+     4677
+    ],
+    [
+     "dost take",
+     4189
+    ],
+    [
+     "dost come",
+     2969
+    ],
+    [
+     "dost go",
+     2912
+    ],
+    [
+     "dost do",
+     2285
+    ],
+    [
+     "dost tell",
+     1295
+    ]
+   ]
+  },
+  "archaic_wilt": {
+   "total": 179218,
+   "n_patterns": 10,
+   "top": [
+    [
+     "wilt see",
+     33203
+    ],
+    [
+     "wilt do",
+     26489
+    ],
+    [
+     "wilt say",
+     24387
+    ],
+    [
+     "wilt give",
+     21451
+    ],
+    [
+     "wilt take",
+     15827
+    ],
+    [
+     "wilt make",
+     15668
+    ],
+    [
+     "wilt go",
+     14667
+    ],
+    [
+     "wilt come",
+     13627
+    ],
+    [
+     "wilt know",
+     8556
+    ],
+    [
+     "wilt tell",
+     5343
+    ]
+   ]
+  },
+  "durst_verb": {
+   "total": 27676,
+   "n_patterns": 10,
+   "top": [
+    [
+     "durst do",
+     11781
+    ],
+    [
+     "durst come",
+     4264
+    ],
+    [
+     "durst go",
+     3461
+    ],
+    [
+     "durst make",
+     2914
+    ],
+    [
+     "durst say",
+     2586
+    ],
+    [
+     "durst take",
+     1050
+    ],
+    [
+     "durst give",
+     845
+    ],
+    [
+     "durst tell",
+     674
+    ],
+    [
+     "durst see",
+     93
+    ],
+    [
+     "durst know",
+     8
+    ]
+   ]
+  },
+  "dare_verb": {
+   "total": 3658373,
+   "n_patterns": 10,
+   "top": [
+    [
+     "dare say",
+     2420971
+    ],
+    [
+     "dare go",
+     259368
+    ],
+    [
+     "dare do",
+     245777
+    ],
+    [
+     "dare tell",
+     217971
+    ],
+    [
+     "dare take",
+     184211
+    ],
+    [
+     "dare make",
+     132917
+    ],
+    [
+     "dare come",
+     112971
+    ],
+    [
+     "dare give",
+     74553
+    ],
+    [
+     "dare see",
+     7621
+    ],
+    [
+     "dare know",
+     2013
+    ]
+   ]
+  }
+ }
+}

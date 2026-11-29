@@ -1,0 +1,142 @@
+{
+ "model": "EleutherAI/pythia-6.9b",
+ "construction": "did",
+ "layers": [
+  11,
+  16
+ ],
+ "adverbs": [
+  "really",
+  "just",
+  "even"
+ ],
+ "n_pos": 204,
+ "n_neg": 400,
+ "readout": {
+  "L11": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 0.991,
+   "separated": {
+    "really": {
+     "retained": 1.005,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.844,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 0.996,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 0.949,
+     "detected": 0.997,
+     "ci": [
+      0.938,
+      0.959
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 1.022,
+     "detected": 1.0
+    },
+    "just": {
+     "retained": 0.948,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 0.998,
+     "detected": 1.0
+    },
+    "pooled": {
+     "retained": 0.989,
+     "detected": 0.997,
+     "ci": [
+      0.979,
+      0.999
+     ]
+    }
+   }
+  },
+  "L16": {
+   "n_pos_test": 110,
+   "n_neg_test": 201,
+   "detected_original": 0.982,
+   "separated": {
+    "really": {
+     "retained": 0.991,
+     "detected": 0.982
+    },
+    "just": {
+     "retained": 0.907,
+     "detected": 0.991
+    },
+    "even": {
+     "retained": 1.044,
+     "detected": 0.982
+    },
+    "pooled": {
+     "retained": 0.981,
+     "detected": 0.985,
+     "ci": [
+      0.967,
+      0.994
+     ]
+    }
+   },
+   "control": {
+    "really": {
+     "retained": 0.99,
+     "detected": 0.991
+    },
+    "just": {
+     "retained": 0.984,
+     "detected": 1.0
+    },
+    "even": {
+     "retained": 0.997,
+     "detected": 0.982
+    },
+    "pooled": {
+     "retained": 0.99,
+     "detected": 0.991,
+     "ci": [
+      0.979,
+      1.001
+     ]
+    }
+   }
+  }
+ },
+ "top_marker_heads": [
+  [
+   17,
+   16
+  ],
+  [
+   1,
+   25
+  ],
+  [
+   30,
+   14
+  ],
+  [
+   7,
+   14
+  ],
+  [
+   5,
+   10
+  ]
+ ],
+ "attn_to_marker_top": {
+  "original": 4.399,
+  "separated": 1.903,
+  "control": 4.45
+ }
+}

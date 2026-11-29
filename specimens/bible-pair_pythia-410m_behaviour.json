@@ -1,0 +1,98 @@
+{
+ "model": "EleutherAI/pythia-410m",
+ "measure": "log P(past adverb) - log P(future adverb) after the verb",
+ "sets": {
+  "jnt_past": {
+   "n": 300,
+   "effect": {
+    "original": 0.397,
+    "separated": 0.276,
+    "control": 0.454
+   },
+   "share_positive": {
+    "original": 0.823,
+    "separated": 0.863,
+    "control": 0.883
+   },
+   "left_separated": [
+    0.694,
+    0.607,
+    0.783
+   ],
+   "left_control": [
+    1.143,
+    1.046,
+    1.252
+   ]
+  },
+  "en_past": {
+   "n": 300,
+   "effect": {
+    "original": 4.177,
+    "separated": 2.949,
+    "control": 3.061
+   },
+   "share_positive": {
+    "original": 0.997,
+    "separated": 0.987,
+    "control": 0.983
+   },
+   "left_separated": [
+    0.706,
+    0.683,
+    0.732
+   ],
+   "left_control": [
+    0.733,
+    0.711,
+    0.755
+   ]
+  },
+  "en_past_rare": {
+   "n": 300,
+   "effect": {
+    "original": 3.982,
+    "separated": 2.896,
+    "control": 3.24
+   },
+   "share_positive": {
+    "original": 1.0,
+    "separated": 1.0,
+    "control": 0.993
+   },
+   "left_separated": [
+    0.727,
+    0.707,
+    0.748
+   ],
+   "left_control": [
+    0.814,
+    0.794,
+    0.833
+   ]
+  },
+  "en_past_durst": {
+   "n": 300,
+   "effect": {
+    "original": 0.848,
+    "separated": 0.603,
+    "control": 0.701
+   },
+   "share_positive": {
+    "original": 0.867,
+    "separated": 0.84,
+    "control": 0.857
+   },
+   "left_separated": [
+    0.711,
+    0.647,
+    0.781
+   ],
+   "left_control": [
+    0.827,
+    0.763,
+    0.899
+   ]
+  }
+ }
+}

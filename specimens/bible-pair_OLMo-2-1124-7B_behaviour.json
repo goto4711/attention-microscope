@@ -1,0 +1,98 @@
+{
+ "model": "allenai/OLMo-2-1124-7B",
+ "measure": "log P(past adverb) - log P(future adverb) after the verb",
+ "sets": {
+  "jnt_past": {
+   "n": 300,
+   "effect": {
+    "original": 0.465,
+    "separated": 0.311,
+    "control": 0.379
+   },
+   "share_positive": {
+    "original": 0.773,
+    "separated": 0.717,
+    "control": 0.74
+   },
+   "left_separated": [
+    0.668,
+    0.52,
+    0.832
+   ],
+   "left_control": [
+    0.814,
+    0.677,
+    0.965
+   ]
+  },
+  "en_past": {
+   "n": 300,
+   "effect": {
+    "original": 4.129,
+    "separated": 2.907,
+    "control": 2.964
+   },
+   "share_positive": {
+    "original": 1.0,
+    "separated": 0.977,
+    "control": 0.98
+   },
+   "left_separated": [
+    0.704,
+    0.673,
+    0.734
+   ],
+   "left_control": [
+    0.718,
+    0.685,
+    0.75
+   ]
+  },
+  "en_past_rare": {
+   "n": 300,
+   "effect": {
+    "original": 4.148,
+    "separated": 2.982,
+    "control": 3.024
+   },
+   "share_positive": {
+    "original": 0.997,
+    "separated": 0.97,
+    "control": 0.98
+   },
+   "left_separated": [
+    0.719,
+    0.688,
+    0.749
+   ],
+   "left_control": [
+    0.729,
+    0.7,
+    0.759
+   ]
+  },
+  "en_past_durst": {
+   "n": 300,
+   "effect": {
+    "original": 1.493,
+    "separated": 0.844,
+    "control": 1.372
+   },
+   "share_positive": {
+    "original": 0.937,
+    "separated": 0.823,
+    "control": 0.943
+   },
+   "left_separated": [
+    0.565,
+    0.502,
+    0.628
+   ],
+   "left_control": [
+    0.919,
+    0.861,
+    0.986
+   ]
+  }
+ }
+}
