@@ -146,6 +146,21 @@ python experiments/corpora/tokenisation_profile.py
   same effect. English has a dedicated progressive head (4.5: *-ing* -> *was/were*) that
   barely attends to Jamaican *a*.
 
+## Lens test (`lens.py`)
+
+```bash
+python experiments/bible/lens.py --noise pythia-410m   # summary of all models + noise control (~5 min on CPU)
+python experiments/bible/export_specimens.py --refresh  # put it on the page
+```
+
+The toy's question in the large models: how strongly do W_Q, W_K and W_V pick out each
+feature's probe direction (the step-4 visibility), summarised per model over the heads below
+the readout layer, with the number of heads whose W_V picks a direction out strongly (> 1.5).
+The noise control refits the English probes with as few labels as the Jamaican side
+(10 draws) and with 10/20/30% of labels flipped. Noise flattens all three lenses together;
+the Jamaican directions stay high on W_Q and low on W_V. Output:
+`specimens/bible-pair_lens.json` (numbers only).
+
 ## Other collections
 
 ```bash

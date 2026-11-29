@@ -250,6 +250,17 @@ footer{color:var(--mute);font-size:13px;font-weight:300}
     <p class="note" id="rmodnote" style="margin-top:6px"></p>
   </section>
 
+  <section class="panel" id="rlenswrap" hidden style="margin-top:16px">
+    <h2><span class="dc-highlight">What the lenses pass on</span></h2>
+    <p class="note">The toy's question in the large models. For every head below the readout layer: how strongly does each lens pick out a feature's direction, against a random direction (1 = no better than random)? W<sub>Q</sub> decides what a word looks for, W<sub>K</sub> what it is matched against, W<sub>V</sub> what is passed on. Each cell gives English, then Jamaican.</p>
+    <div class="scroll"><div id="rlens"></div></div>
+    <h3 style="margin-top:18px">Is it only noise?</h3>
+    <p class="note" id="rlensnote2"></p>
+    <div class="grid3" id="rlensnoise" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px"></div>
+    <div id="rlenskey"></div>
+    <p class="note" id="rlensnote" style="margin-top:12px;background:var(--tint);border-left:4px solid var(--dc-purple);padding:10px 12px;border-radius:0 4px 4px 0;color:var(--ink);font-weight:400"></p>
+  </section>
+
   <section class="tip">
     <div class="k">Reading the real specimens</div>
     <ul class="how" id="rhow"></ul>
@@ -622,6 +633,30 @@ function renderModels(){const M=R.models;if(!M||M.length<2)return;$('rmodwrap').
     groups.map(([cap,rows])=>`<tr><th colspan="${M.length+1}" style="padding-top:10px;color:var(--dc-purple);font-weight:500">${cap}</th></tr>`+
       rows.map(([c,l,f])=>`<tr class="${c}"><th style="white-space:normal;min-width:105px">${l}</th>${M.map(m=>`<td class="n" style="text-align:right;white-space:nowrap">${f(m)}</td>`).join('')}</tr>`).join('')).join('')+'</tbody></table>';
   $('rmodnote').innerHTML=`The pattern holds in all six models: the Jamaican markers lose more than the English ones when an adverb comes in between, they rely more on the heads that read the word before, and the Jamaican article <i>a</i> pushes the next word towards a noun, as the English article does. OLMo-2 normalises after attention, so its head attributions are approximate; patching is exact in both architectures. The 2.8b model has no checkpoint run.`}
+function renderLensTest(){const T=R.lens;if(!T||!T.models||!T.models.length)return;$('rlenswrap').hidden=false;
+  const M=T.models,nt=x=>x==null?'–':x.toFixed(2),g=(o,...k)=>k.reduce((a,b)=>a==null?null:a[b],o);
+  const pair=(a,b)=>`<span style="color:var(--dc-blue)">${a}</span> <span style="color:var(--mute)">·</span> <span style="color:var(--dc-purple);font-weight:700">${b}</span>`;
+  const rows=[];
+  ['plural','past','progressive'].forEach(f=>{rows.push(`<tr><th colspan="${M.length+1}" style="padding-top:10px;color:var(--dc-purple);font-weight:500">${f[0].toUpperCase()+f.slice(1)}</th></tr>`);
+    [['Q','W<sub>Q</sub>: looks for'],['K','W<sub>K</sub>: matched against'],['V','W<sub>V</sub>: passes on']].forEach(([X,l])=>rows.push(`<tr><th style="white-space:normal;min-width:105px">${l}</th>${M.map(m=>`<td class="n" style="text-align:right;white-space:nowrap">${pair(nt(g(m,'features',f,'web','mean',X)),nt(g(m,'features',f,'jnt','mean',X)))}</td>`).join('')}</tr>`));
+    rows.push(`<tr><th style="white-space:normal;min-width:105px">heads with strong W<sub>V</sub> (&gt;${T.strong})</th>${M.map(m=>`<td class="n" style="text-align:right;white-space:nowrap">${pair(g(m,'features',f,'web','strong_V')??'–',g(m,'features',f,'jnt','strong_V')??'–')}<br><span style="font-size:11px;color:var(--mute)">of ${m.n_heads_tested}</span></td>`).join('')}</tr>`)});
+  $('rlens').innerHTML=`<table class="abt" style="font-size:12px"><thead><tr><th></th>${M.map(m=>`<th>${esc(m.label)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const N=T.noise;
+  if(N&&N.features){const lab=(M.find(m=>m.model==N.model)||{}).label||N.model;
+    const lines=[['web','full','--dc-blue',0,'English'],['web','subsample','--dc-blue',1,'English, as few labels as Jamaican'],['web','flip','--dc-grey-dark',1,'English, 10% of labels flipped'],['jnt','full','--dc-purple',0,'Jamaican']];
+    const pick=(rs,v,k)=>rs.find(r=>r.variety==v&&r.kind==k&&(k!='flip'||r.share==0.1));
+    const W=220,H=150,pl=30,pr=10,pt=10,pb=24,lo=0.95,hi=1.35,X=i=>pl+i*(W-pl-pr)/2,Y=v=>pt+(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*(H-pt-pb);
+    $('rlensnoise').innerHTML=['plural','past','progressive'].map(f=>{const rs=N.features[f]||[];let s=`<div><h3 style="margin:0 0 4px">${f[0].toUpperCase()+f.slice(1)}</h3><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Lens visibility for ${f} under the noise control">`;
+      [1,1.1,1.2,1.3].forEach(t=>{const y=Y(t);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"${t==1?' stroke-width="2"':''}/><text x="${pl-4}" y="${y+4}" font-size="10" fill="var(--mute)" text-anchor="end">${t.toFixed(1)}</text>`});
+      ['Q','K','V'].forEach((x,i)=>s+=`<text x="${X(i)}" y="${H-6}" font-size="11" fill="var(--ink)" text-anchor="middle">W${x}</text>`);
+      lines.forEach(([v,k,c,d])=>{const r=pick(rs,v,k);if(!r)return;const pts=['Q','K','V'].map((x,i)=>`${X(i)},${Y(r[x])}`).join(' ');
+        s+=`<polyline points="${pts}" fill="none" stroke="var(${c})" stroke-width="2.5"${d?' stroke-dasharray="5 4"':''}/>`+['Q','K','V'].map((x,i)=>`<circle cx="${X(i)}" cy="${Y(r[x])}" r="3" fill="var(${c})"><title>${esc(lines.find(l=>l[0]==v&&l[1]==k)[4])}: W${x} ${r[x].toFixed(2)}</title></circle>`).join('')});
+      return s+'</svg></div>'}).join('');
+    $('rlenskey').innerHTML=`<p class="note" style="margin:6px 0 0">${lines.map(([,,c,d,t])=>`<span style="color:var(${c});font-weight:700">${d?'- - ':'—'}</span> ${t}`).join(' &nbsp; ')}</p>`;
+    $('rlensnote2').innerHTML=`The Jamaican data is smaller and its labels are harder to get right, so its directions might just be noisier. In ${esc(lab)}, we made the English probes worse in the same ways and refitted them: with as few labels as the Jamaican side (mean of ${N.draws} draws), and with 10% of their labels flipped (20% and 30% flatten further). Mean over the heads below layer ${N.readout_layer}.`}
+  const rng=(f,v,k)=>{const xs=M.map(m=>g(m,'features',f,v,k)).filter(x=>x!=null);return [Math.min(...xs),Math.max(...xs)]};
+  const sw=rng('past','web','strong_V'),sj=rng('past','jnt','strong_V'),pw=rng('plural','web','strong_V'),pj=rng('plural','jnt','strong_V');
+  $('rlensnote').innerHTML=`The difference is noticed, and then hardly passed on. W<sub>Q</sub> responds to the Jamaican markers well above chance, but W<sub>V</sub> picks them out far less than the English features: for the past, ${sw[0]}–${sw[1]} heads per model have a strong W<sub>V</sub> for English and ${sj[0]}–${sj[1]} for Jamaican; for the plural, ${pw[0]}–${pw[1]} and ${pj[0]}–${pj[1]}. Noise does not explain it. Fewer labels change nothing, and flipped labels flatten all three lenses together, while the Jamaican directions stay high on W<sub>Q</sub> and low on W<sub>V</sub>. The progressive is a partial exception: in Pythia-410m it passes W<sub>V</sub> about as well as English, and the gap appears only in the larger models. These are static measures from the weights, as in the toy.`}
 function renderCheckpoints(){const C=R.checkpoints;if(!C||!C.rows||C.rows.length<2)return;$('rckwrap').hidden=false;
   const rows=C.rows,xs=rows.map(r=>Math.log10(r.step+100)),x0=Math.min(...xs),x1=Math.max(...xs);
   const W=420,H=150,pl=30,pr=8,pt=8,pb=26,X=i=>pl+(xs[i]-x0)/(x1-x0)*(W-pl-pr),Y=(v,lo,hi)=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
@@ -703,7 +738,7 @@ function renderAblation(){const rl=R.readout_layer;
 function render(){if($('real').hidden)return;
   $('vWeb').setAttribute('aria-pressed',va=='web');$('vJnt').setAttribute('aria-pressed',va=='jnt');
   $('rverse').value=pi;$('rhead').value=hk;$('rfeat').value=feat;$('rmetric').value=metric;
-  drawSpec();renderGrid();renderLens();renderMaps();renderAblation();renderCollections();renderSeparation();renderCheckpoints();renderModels()}
+  drawSpec();renderGrid();renderLens();renderMaps();renderAblation();renderCollections();renderSeparation();renderCheckpoints();renderModels();renderLensTest()}
 
 $('rverse').innerHTML=R.pairs.map((p,i)=>`<option value="${i}">${p.ref}</option>`).join('');
 $('rhead').innerHTML=R.heads.map(([l,h,w],i)=>`<option value="${i}">Head ${l}.${h} · ${esc(w)}</option>`).join('');

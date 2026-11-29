@@ -17,6 +17,11 @@ Contents:
             (orthography control): probe accuracy and marker-head ablation
   probes    per feature and variety, probe accuracy by layer and transfer AUC
   ablation  per feature and variety, the step-4 ablation runs
+  models    headline numbers of each test for every model that has run
+  lens      the lens test (lens.py): Q/K/V visibility per model and the noise control
+
+--refresh updates only "models" and "lens" in the existing output files, without the
+model outputs under experiments/out.
 
 The JNT words are © Bible Society of the West Indies: the output is gitignored. Publish
 it only once the licence allows quoting these verses.
@@ -190,6 +195,28 @@ def models():
     return out or None
 
 
+def lens():
+    p = Path("specimens/bible-pair_lens.json")
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def refresh():
+    """Update "models" and "lens" in the existing page data files in place."""
+    for path, name in (("specimens/real-specimens.js", "REAL_SPECIMENS"),
+                       ("specimens/public-specimens.js", "PUBLIC_SPECIMENS")):
+        p = Path(path)
+        if not p.exists():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        head = f"window.{name}="
+        assert txt.startswith(head), path
+        data = json.loads(txt[len(head):].rstrip().rstrip(";"))
+        data["models"], data["lens"] = models(), lens()
+        p.write_text(head + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                     encoding="utf-8")
+        print(f"-> {path}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="pythia-410m")
@@ -199,7 +226,11 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--public", action="store_true",
                     help="no JNT text: pairs keep only the WEB verse; writes specimens/public-specimens.js")
+    ap.add_argument("--refresh", action="store_true",
+                    help="only update models and lens in the existing output files")
     a = ap.parse_args()
+    if a.refresh:
+        return refresh()
     a.out = a.out or ("specimens/public-specimens.js" if a.public else "specimens/real-specimens.js")
     out = OUT / a.model
     meta = json.loads((out / "meta.json").read_text())
@@ -371,7 +402,8 @@ def main():
             "checkpoints": checkpoints(a.model),
             "separation": separation(a.model),
             "pile": pile_counts(),
-            "models": models()}
+            "models": models(),
+            "lens": lens()}
     name = "REAL_SPECIMENS"
     if a.public:  # the WEB is public domain; the JNT verses are not
         data["pairs"] = [{"ref": p["ref"], "web": p["web"]} for p in pairs]
