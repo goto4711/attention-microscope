@@ -33,6 +33,7 @@ import time
 
 os.environ.setdefault("HF_HOME", os.path.abspath("data/hf_cache"))
 
+import arch  # noqa: E402
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -58,17 +59,16 @@ def export_weights(model, path):
         "W_Q": (L, H, hd, d), "W_K": (L, H, hd, d), "W_V": (L, H, hd, d),
         "b_Q": (L, H, hd), "b_K": (L, H, hd), "b_V": (L, H, hd),
         "W_O": (L, H, d, hd), "ln_g": (L, d), "ln_b": (L, d)}.items()}
-    for l, layer in enumerate(model.gpt_neox.layers):
-        att = layer.attention
-        W = att.query_key_value.weight.detach().float().view(H, 3, hd, d).cpu().numpy()
-        b = att.query_key_value.bias.detach().float().view(H, 3, hd).cpu().numpy()
+    for l, layer in enumerate(arch.layers(model)):
+        Ws, bs = arch.qkv(layer, H, hd)
         for k, name in enumerate("QKV"):
-            out[f"W_{name}"][l] = W[:, k]
-            out[f"b_{name}"][l] = b[:, k]
-        Wo = att.dense.weight.detach().float().cpu().numpy()  # [d, H*hd]
+            out[f"W_{name}"][l] = Ws[k].cpu().numpy()
+            out[f"b_{name}"][l] = bs[k].cpu().numpy()
+        Wo = arch.out_proj(layer).weight.detach().float().cpu().numpy()  # [d, H*hd]
         out["W_O"][l] = Wo.reshape(d, H, hd).transpose(1, 0, 2)
-        out["ln_g"][l] = layer.input_layernorm.weight.detach().float().cpu().numpy()
-        out["ln_b"][l] = layer.input_layernorm.bias.detach().float().cpu().numpy()
+        n = arch.pre_norm(layer)  # None for OLMo-2 (norm after attention): gain 1, bias 0
+        out["ln_g"][l] = n[0].cpu().numpy() if n else 1.0
+        out["ln_b"][l] = n[1].cpu().numpy() if n else 0.0
     np.savez(path, **out)
 
 
@@ -115,8 +115,9 @@ def main():
 
     meta = {"model": a.model, "revision": a.revision, "n_layers": L, "n_heads": H,
             "d_model": d, "d_head": d // H,
-            "rotary_ndims": int(model.gpt_neox.layers[0].attention.rotary_ndims),
-            "use_parallel_residual": bool(cfg.use_parallel_residual),
+            "rotary_ndims": arch.rotary_dims(model),
+            "use_parallel_residual": bool(getattr(cfg, "use_parallel_residual", False)),
+            "architecture": arch.kind(model),
             "residual_index": "X[:, l] is the residual stream entering layer l; X[:, L] is the output of the last layer",
             "word_position": "last subtoken of the word",
             "varieties": {}}

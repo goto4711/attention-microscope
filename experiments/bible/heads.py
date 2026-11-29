@@ -38,6 +38,7 @@ import warnings
 
 os.environ.setdefault("HF_HOME", os.path.abspath("data/hf_cache"))
 
+import arch  # noqa: E402
 import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression
@@ -107,9 +108,9 @@ class Capture:
         self.edit = None  # callable(layer, z) -> z, applied to dense input
         self.post = None  # callable(layer, z, y) -> y, applied to dense output
         self.handles = []
-        for l, layer in enumerate(model.gpt_neox.layers):
-            self.handles.append(layer.attention.dense.register_forward_pre_hook(self._pre(l)))
-            self.handles.append(layer.attention.dense.register_forward_hook(self._post(l)))
+        for l, layer in enumerate(arch.layers(model)):
+            self.handles.append(arch.out_proj(layer).register_forward_pre_hook(self._pre(l)))
+            self.handles.append(arch.out_proj(layer).register_forward_hook(self._post(l)))
 
     def _pre(self, l):
         def hook(mod, args):
@@ -159,7 +160,7 @@ def main():
     ap.add_argument("--revision", default="main")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--limit", type=int, default=0, help="verses for the dynamic pass (0 = all)")
-    ap.add_argument("--readout", type=int, default=12, help="layer at which ablation effects are read")
+    ap.add_argument("--readout", type=int, default=None, help="layer at which ablation effects are read (default 12 of 24, scaled)")
     ap.add_argument("--k", type=int, nargs="+", default=[5, 20], help="heads ablated together")
     ap.add_argument("--random-draws", type=int, default=2)
     ap.add_argument("--abl-n", type=int, default=300, help="verses per ablation run")
@@ -173,7 +174,8 @@ def main():
     W = dict(np.load(out / "weights.npz"))
     P = dict(np.load(out / "probes.npz"))
     rng = np.random.default_rng(0)
-    r = a.readout
+    from common import scale_layer
+    r = a.readout if a.readout is not None else scale_layer(12, L)
 
     tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision)
     model = AutoModelForCausalLM.from_pretrained(a.model, revision=a.revision,

@@ -283,6 +283,9 @@ def main():
     a = ap.parse_args()
     out = OUT / a.model
     meta = json.loads((out / "meta.json").read_text())
+    global LAYERS
+    from common import scale_layer
+    LAYERS = [scale_layer(x, meta["n_layers"]) for x in LAYERS]
     dest = f"specimens/bible-pair_{a.model}_controls.json"
     t0 = time.time()
     res = {"model": meta["model"], "static": static(a, out, meta)}

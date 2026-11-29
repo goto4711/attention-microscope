@@ -49,7 +49,7 @@ import spacy  # noqa: E402
 import torch  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from common import DERIVED, OUT, read_jsonl, words_with_spans, write_json  # noqa: E402
+from common import scale_layer, DERIVED, OUT, read_jsonl, words_with_spans, write_json  # noqa: E402
 from extract import pick_device  # noqa: E402
 from features import jnt_labels, web_labels  # noqa: E402
 from heads import BE_FORMS, run_verse  # noqa: E402
@@ -90,6 +90,18 @@ def items(max_items, seed):
     return out
 
 
+def boot_retained(p0, pc, ng, n=1000, seed=0):
+    """95% interval of (mean(pc) - mean(ng)) / (mean(p0) - mean(ng)), resampling items (rows of
+    p0/pc together, pc averaged over adverbs per item) and negatives."""
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n):
+        i, j = rng.integers(0, len(p0), len(p0)), rng.integers(0, len(ng), len(ng))
+        g = p0[i].mean() - ng[j].mean()
+        vals.append((pc[i].mean() - ng[j].mean()) / g)
+    return [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)]
+
+
 def insert(text, at_word, word):
     """Insert `word` before word number at_word; return new text and spans."""
     ws = words_with_spans(text)
@@ -112,6 +124,8 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(a.model, attn_implementation="eager",
                                                  dtype=torch.float32).eval().to(device)
     bos = tok.eos_token_id
+    global LAYERS
+    LAYERS = [scale_layer(x, model.config.num_hidden_layers) for x in (8, 12)]
     t0 = time.time()
     its = items(a.max_items, a.seed)
     print({f"{v}_{f}": len(x) for (v, f), x in its.items()}, f"items ({time.time() - t0:.0f}s)", flush=True)
@@ -191,7 +205,8 @@ def main():
                             "detected": round(float(np.mean(sign * (pc - mid) > 0)), 3)}
                     pc = np.concatenate(pooled)
                     e[cond]["pooled"] = {"retained": round(float((pc.mean() - ng.mean()) / gap0), 3),
-                                         "detected": round(float(np.mean(sign * (pc - mid) > 0)), 3)}
+                                         "detected": round(float(np.mean(sign * (pc - mid) > 0)), 3),
+                                         "ci": boot_retained(pos0, np.mean(pooled, 0), ng)}
                 out[f"L{l}"] = e
             ent["readout"][dname] = out
         for cond in ("separated", "control"):
@@ -201,10 +216,11 @@ def main():
         ent["attn_to_adverb_top"] = round(float(sum(ta[l, h] for l, h in top)), 3)
         res["sets"][f"{v}_{f}"] = ent
         r = ent["readout"]["own"]
-        print(f"{v} {f} (n {n}): own direction retained L8 sep {r['L8']['separated']['pooled']['retained']} "
-              f"ctrl {r['L8']['control']['pooled']['retained']} | L12 sep {r['L12']['separated']['pooled']['retained']} "
-              f"ctrl {r['L12']['control']['pooled']['retained']} | detected L12 orig {r['L12']['detected_original']} "
-              f"sep {r['L12']['separated']['pooled']['detected']} | marker attn top{TOP_HEADS} {ent['attn_to_marker_top']} "
+        print(f"{v} {f} (n {n}): own direction retained L8 sep {r[f'L{LAYERS[0]}']['separated']['pooled']['retained']} "
+              f"{r[f'L{LAYERS[0]}']['separated']['pooled']['ci']} "
+              f"ctrl {r[f'L{LAYERS[0]}']['control']['pooled']['retained']} | L12 sep {r[f'L{LAYERS[1]}']['separated']['pooled']['retained']} "
+              f"ctrl {r[f'L{LAYERS[1]}']['control']['pooled']['retained']} | detected L12 orig {r[f'L{LAYERS[1]}']['detected_original']} "
+              f"sep {r[f'L{LAYERS[1]}']['separated']['pooled']['detected']} | marker attn top{TOP_HEADS} {ent['attn_to_marker_top']} "
               f"to adverb {ent['attn_to_adverb_top']} | {time.time() - t0:.0f}s", flush=True)
         write_json(f"specimens/bible-pair_{tag}_separation.json", res)
     print(f"-> specimens/bible-pair_{tag}_separation.json")

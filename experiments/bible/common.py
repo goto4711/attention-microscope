@@ -16,6 +16,12 @@ DERIVED = Path("data/derived")
 OUT = Path("experiments/out")
 
 
+def scale_layer(layer: int, n_layers: int, base: int = 24) -> int:
+    """Layer numbers in the analyses were chosen for 24-layer models (Pythia-410m, 1.4b);
+    for other depths use the same relative depth."""
+    return int(round(layer * n_layers / base))
+
+
 def words_with_spans(text: str) -> list[tuple[str, int, int]]:
     return [(m.group(0), m.start(), m.end()) for m in WORD_RE.finditer(text)]
 

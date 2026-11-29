@@ -30,8 +30,13 @@ import urllib.request
 from pathlib import Path
 
 API = "https://api.infini-gram.io/"
-INDEX = "v4_piletrain_llama"
-CACHE = Path("data/derived/pile_counts_cache.json")
+import sys  # noqa: E402
+
+# --index v4_olmo-mix-1124_llama: the same counts in OLMo-2's pretraining data (OLMo-mix-1124)
+INDEX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else "v4_piletrain_llama"
+PILE = INDEX == "v4_piletrain_llama"
+CACHE = Path("data/derived/pile_counts_cache.json" if PILE else f"data/derived/counts_cache_{INDEX}.json")
+OUTFILE = "specimens/pile_counts.json" if PILE else f"specimens/counts_{INDEX}.json"
 STEPS = [0, 256, 512, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 143000]
 TOTAL_STEPS = 143000
 
@@ -42,6 +47,7 @@ VERBS = [  # (english, english -ing, creole spellings)
     ("run", "running", ["run", "ron"]), ("talk", "talking", ["talk", "taak"]), ("want", "wanting", ["want", "waan"]),
     ("eat", "eating", ["eat", "nyam"]), ("give", "giving", ["give", "gi"]), ("see", "seeing", ["see", "si"]),
 ]
+ARCH_VERBS = ["go", "come", "say", "make", "take", "see", "know", "give", "tell", "do"]
 NOUNS = ["man", "pikni", "bwai", "gyal", "ting", "smaddi", "pipl", "uman"]
 
 
@@ -77,6 +83,12 @@ def main():
                         for m in ("did", "en") for _, _, cs in VERBS[:10] for c in cs],
         "creole_plural": [f"di {n} dem" for n in NOUNS],
         "aae_habitual_be": [f"{p} be {ing}" for p in ("he", "she", "they") for _, ing, _ in VERBS[:10]],
+        # the rare English markers of the frequency controls (patching.py, behaviour.py)
+        "archaic_didst": [f"didst {v}" for v in ARCH_VERBS],
+        "archaic_dost": [f"dost {v}" for v in ARCH_VERBS],
+        "archaic_wilt": [f"wilt {v}" for v in ARCH_VERBS],
+        "durst_verb": [f"durst {v}" for v in ARCH_VERBS],
+        "dare_verb": [f"dare {v}" for v in ARCH_VERBS],
     }
     res = {"index": INDEX, "note": "exact n-gram counts, lower case only; lower bounds for each "
                                    "construction (fixed verb list)", "total_steps": TOTAL_STEPS,
@@ -90,10 +102,10 @@ def main():
         tot = sum(per.values())
         res["groups"][g] = {"total": tot, "n_patterns": len(qs),
                             "top": sorted(per.items(), key=lambda kv: -kv[1])[:10],
-                            "seen_by_step": {s: round(tot * s / TOTAL_STEPS, 1) for s in STEPS}}
+                            **({"seen_by_step": {s: round(tot * s / TOTAL_STEPS, 1) for s in STEPS}} if PILE else {})}
         print(f"{g:22s} {tot:>12,d}  top: {res['groups'][g]['top'][:4]}", flush=True)
-    Path("specimens/pile_counts.json").write_text(json.dumps(res, indent=1))
-    print("-> specimens/pile_counts.json")
+    Path(OUTFILE).write_text(json.dumps(res, indent=1))
+    print("->", OUTFILE)
 
 
 if __name__ == "__main__":

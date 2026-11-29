@@ -78,6 +78,118 @@ def collections(model):
     return out
 
 
+def checkpoints(model):
+    """Step 6 summary per training checkpoint (numbers only), if checkpoints.py has run."""
+    p = Path(f"specimens/bible-pair_{model}_checkpoints.json")
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    rows = []
+    for step, e in sorted(d["checkpoints"].items(), key=lambda kv: int(kv[0])):
+        rows.append({"step": int(step), "prev_max": e["prev_word"]["max"],
+                     "prev_n": e["prev_word"]["n_over_half"],
+                     "be_ing_4_5": e.get("be_ing", {}).get("head_4_5"), "be_ing_max": e.get("be_ing", {}).get("max"),
+                     "probes": e["probes"],
+                     "ablation": {k: {x: v.get(x) for x in ("prev_word", "random", "be_ing_top5")}
+                                  for k, v in e["ablation"].items()}})
+    return {"probe_layers": d["probe_layers"], "readout_layer": d["readout_layer"], "k": d["k"],
+            "n_verses": d["n_verses"], "rows": rows}
+
+
+def separation(model):
+    """Separated-marker test (separation.py, separation_english.py), layer 12, pooled adverbs."""
+    def load(p):
+        p = Path(p)
+        return json.loads(p.read_text()) if p.exists() else None
+    out = []
+    sep = load(f"specimens/bible-pair_{model}_separation.json")
+    names = {"jnt_past": ("Jamaican past", "im did go"), "jnt_progressive": ("Jamaican progressive", "im a go"),
+             "web_progressive": ("English progressive", "he was going")}
+    for k, e in (sep or {}).get("sets", {}).items():
+        r = e["readout"]["own"]["L12"]
+        out.append({"key": k, "label": names[k][0], "example": names[k][1], "n": e["n"],
+                    "ci": r["separated"]["pooled"].get("ci"),
+                    "separated": r["separated"]["pooled"]["retained"], "control": r["control"]["pooled"]["retained"],
+                    "detected": [r["detected_original"], r["separated"]["pooled"]["detected"]],
+                    "attn": [e["attn_to_marker_top"]["original"], e["attn_to_marker_top"]["separated"]]})
+    for suffix, key, label, ex in (("", "web_future", "English future", "he will go"),
+                                   ("_did", "web_did", "English past (didn’t)", "he didn’t go")):
+        en = load(f"specimens/bible-pair_{model}_separation_english{suffix}.json")
+        if not en:
+            continue
+        r = en["readout"]["L12"]
+        out.append({"key": key, "label": label, "example": ex, "n": en["n_pos"],
+                    "ci": r["separated"]["pooled"].get("ci"),
+                    "separated": r["separated"]["pooled"]["retained"], "control": r["control"]["pooled"]["retained"],
+                    "detected": [r["detected_original"], r["separated"]["pooled"]["detected"]],
+                    "attn": [en["attn_to_marker_top"]["original"], en["attn_to_marker_top"]["separated"]]})
+    return out or None
+
+
+def pile_counts():
+    p = Path("specimens/pile_counts.json")
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    return {k: {"total": g["total"], "top": g["top"][:3]} for k, g in d["groups"].items()}
+
+
+MODELS = [("pythia-410m", "Pythia 410m"), ("pythia-1.4b", "Pythia 1.4b"), ("pythia-2.8b", "Pythia 2.8b"),
+          ("pythia-6.9b", "Pythia 6.9b"), ("OLMo-2-0425-1B", "OLMo-2 1B"), ("OLMo-2-1124-7B", "OLMo-2 7B")]
+
+
+def models():
+    """Headline numbers of each test for every model that has run (numbers only).
+
+    Layers are scaled by depth: each model's readout layer is the one that matches layer 12 of 24
+    in Pythia 410m (the last of the separation layers)."""
+    def load(p):
+        p = Path(p)
+        return json.loads(p.read_text()) if p.exists() else None
+    out = []
+    for m, label in MODELS:
+        sep = load(f"specimens/bible-pair_{m}_separation.json")
+        if not sep:
+            continue
+        L = f"L{sep['layers'][-1]}"
+        row = {"model": m, "label": label, "layer": sep["layers"][-1], "separation": {}}
+        for k, e in sep["sets"].items():
+            r = e["readout"]["own"][L]
+            row["separation"][k] = [r["separated"]["pooled"]["retained"], r["control"]["pooled"]["retained"]]
+        for suffix, key in (("", "web_future"), ("_did", "web_did")):
+            en = load(f"specimens/bible-pair_{m}_separation_english{suffix}.json")
+            if en:
+                r = en["readout"][L]
+                row["separation"][key] = [r["separated"]["pooled"]["retained"], r["control"]["pooled"]["retained"]]
+        pt = load(f"specimens/bible-pair_{m}_patching.json")
+        if pt:
+            row["patching"] = {k: {x: v["patch_restored"][x][0] for x in ("prev_word", "top_attribution", "random")}
+                               for k, v in pt["sets"].items() if k in ("jnt_past", "jnt_progressive", "en_past", "en_past_durst")}
+        bh = load(f"specimens/bible-pair_{m}_behaviour.json")
+        if bh:
+            row["behaviour"] = {k: [v["effect"]["original"], v["left_separated"][0]] for k, v in bh["sets"].items()}
+        ar = load(f"specimens/bible-pair_{m}_article.json")
+        if ar:
+            La = f"L{ar['layers'][-1]}"
+            row["article"] = {"a_minus_wi": ar["noun_probability_a_minus_wi"][La],
+                              "did_minus_wi": ar["noun_probability_did_minus_wi"][La],
+                              "cos_article": ar["attention_profile_cosine"]["a ~ article_noun"],
+                              "cos_be_ing": ar["attention_profile_cosine"]["a ~ be_ing"]}
+        co = load(f"specimens/corpora_{m}.json")
+        if co and "summary" in co:
+            row["spearman"] = {f: co["summary"][f]["spearman_rho"] for f in ("plural", "past", "progressive")}
+        ck = load(f"specimens/bible-pair_{m}_checkpoints.json")
+        if ck:
+            steps = sorted(ck["checkpoints"], key=int)
+            row["checkpoints"] = [{"step": int(st), "prev_max": ck["checkpoints"][st]["prev_word"]["max"],
+                                   "jnt_past": [ck["checkpoints"][st]["ablation"]["jnt_past"]["prev_word"],
+                                                ck["checkpoints"][st]["ablation"]["jnt_past"]["random"]],
+                                   "web_progressive": ck["checkpoints"][st]["ablation"]["web_progressive"]["prev_word"]}
+                                  for st in steps]
+        out.append(row)
+    return out or None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="pythia-410m")
@@ -255,7 +367,11 @@ def main():
             "pairs": pairs, "maps": maps, "probes": probes, "ablation": ablation,
             "cosine": {f: probes_json["features"][f].get("cosine_web_jnt") for f in FEATURES},
             "selectivity": {k: c for k, c in controls.get("static", {}).get("control_task", {}).items()},
-            "collections": collections(a.model)}
+            "collections": collections(a.model),
+            "checkpoints": checkpoints(a.model),
+            "separation": separation(a.model),
+            "pile": pile_counts(),
+            "models": models()}
     name = "REAL_SPECIMENS"
     if a.public:  # the WEB is public domain; the JNT verses are not
         data["pairs"] = [{"ref": p["ref"], "web": p["web"]} for p in pairs]

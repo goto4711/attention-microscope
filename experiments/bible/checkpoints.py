@@ -43,11 +43,32 @@ from sklearn.metrics import roc_auc_score  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from common import DERIVED, FEATURES, read_jsonl, write_json  # noqa: E402
+from common import DERIVED, FEATURES, read_jsonl, scale_layer, write_json  # noqa: E402
 from extract import pick_device  # noqa: E402
 from heads import Capture, cv_decode, marker_index, run_verse  # noqa: E402
 
 STEPS = [0, 256, 512, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 143000]
+# OLMo-2: checkpoints are branches "stage1-step<N>-tokens<B>B"; the nearest available step is used
+OLMO_STEPS = [0, 300, 1000, 2000, 4000, 10000, 40000, 160000, 640000, -1]  # -1: final model (main)
+
+
+def revisions(model, steps):
+    """[(step, revision)] for Pythia (step<N>, final = main) or OLMo-2 (nearest stage-1 branch)."""
+    if "pythia" in model.lower():
+        return [(s, "main" if s == 143000 else f"step{s}") for s in steps]
+    import re
+    from huggingface_hub import list_repo_refs
+    br = {int(re.search(r"step(\d+)", b.name).group(1)): b.name
+          for b in list_repo_refs(model).branches if b.name.startswith("stage1-step")}
+    out = []
+    for s in steps:
+        if s < 0:
+            out.append((max(br), "main"))
+            continue
+        k = min(br, key=lambda x: abs(x - s))
+        if (k, br[k]) not in out:
+            out.append((k, br[k]))
+    return out
 PROBE_LAYERS = [4, 8, 12]
 READOUT = 12
 K = 20
@@ -133,11 +154,16 @@ def gap(model, tok, bos, rows, f, w, heads, cap, device, H, hd):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="EleutherAI/pythia-410m")
-    ap.add_argument("--steps", type=int, nargs="+", default=STEPS)
+    ap.add_argument("--steps", type=int, nargs="+", default=None,
+                    help="Pythia default: %s; OLMo-2: %s (nearest available)" % (STEPS, OLMO_STEPS))
     ap.add_argument("--n", type=int, default=250, help="verses per variety")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--skip-done", action="store_true")
     a = ap.parse_args()
+    global READOUT, PROBE_LAYERS
+    from transformers import AutoConfig
+    nL = AutoConfig.from_pretrained(a.model).num_hidden_layers
+    READOUT, PROBE_LAYERS = scale_layer(12, nL), [scale_layer(x, nL) for x in (4, 8, 12)]
     tag = a.model.split("/")[-1]
     path = Path(f"specimens/bible-pair_{tag}_checkpoints.json")
     res = json.loads(path.read_text()) if (a.skip_done and path.exists()) else {
@@ -154,8 +180,8 @@ def main():
     rows = {v: [full[v][i] for i in keep] for v in full}
     print(f"{len(keep)} verses per variety", flush=True)
     rng = np.random.default_rng(0)
-    for step in a.steps:
-        rev = "main" if step == 143000 else f"step{step}"
+    steps = a.steps or (STEPS if "pythia" in a.model.lower() else OLMO_STEPS)
+    for step, rev in revisions(a.model, steps):
         if str(step) in res["checkpoints"]:
             continue
         t0 = time.time()

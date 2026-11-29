@@ -41,7 +41,7 @@ from sklearn.preprocessing import StandardScaler
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bible"))
 sys.path.insert(0, str(HERE))
-from common import DERIVED, FEATURES, OUT, read_jsonl, write_json  # noqa: E402
+from common import DERIVED, FEATURES, OUT, read_jsonl, scale_layer, write_json  # noqa: E402
 from tokenisation_profile import DISTANCE, LABEL  # noqa: E402
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -104,10 +104,14 @@ def fit(X, y, C=0.05):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="pythia-410m")
-    ap.add_argument("--layers", type=int, nargs="+", default=[0, 4, 8, 12, 16, 20, 24])
+    ap.add_argument("--layers", type=int, nargs="+", default=None)
     a = ap.parse_args()
     out = OUT / a.model
     P = dict(np.load(out / "probes.npz"))
+    global MID
+    nL = P["plural_web"].shape[0] - 1
+    MID = slice(scale_layer(8, nL), scale_layer(16, nL) + 1)
+    a.layers = a.layers or [scale_layer(x, nL) for x in (0, 4, 8, 12, 16, 20, 24)]
     res = {"model": a.model, "layers_inhouse": a.layers, "mid_layers": [MID.start, MID.stop - 1],
            "collections": {}, "summary": {}}
     for key in ORDER:
