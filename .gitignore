@@ -13,3 +13,6 @@ __pycache__/
 # Contains Jamaican NT verse text (© Bible Society of the West Indies).
 # Un-ignore only once the licence allows publishing these verses.
 specimens/real-specimens.js
+
+# Talk drafts (not published)
+talk/
